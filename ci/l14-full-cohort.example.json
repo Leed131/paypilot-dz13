@@ -1,0 +1,31 @@
+{
+  "schema": "l14-full-cohort-v1",
+  "measurement_id": "full10-REPLACE-WITH-REAL-RUN-ID",
+  "labels_commit": "__SET_AFTER_NEW_HUMAN_LABELS_ARE_COMMITTED__",
+  "lab_labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "build_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+  ],
+  "output_namespace": "evals/healer/measurements/full10-REPLACE-WITH-REAL-RUN-ID",
+  "origin_labels_commits": {
+    "B1": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B2": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B3": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B4": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B5": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B6": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B7": "__SET_TO_EACH_NEW_BUILD_HUMAN_LABEL_SEAL__",
+    "B8": "__SET_TO_EACH_NEW_BUILD_HUMAN_LABEL_SEAL__",
+    "B9": "__SET_TO_EACH_NEW_BUILD_HUMAN_LABEL_SEAL__",
+    "B10": "__SET_TO_EACH_NEW_BUILD_HUMAN_LABEL_SEAL__"
+  }
+}

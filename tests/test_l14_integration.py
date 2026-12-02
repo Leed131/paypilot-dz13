@@ -93,6 +93,23 @@ class Fixtures(unittest.TestCase):
             self.prepare()
         self.assertFalse(self.bundle.exists())
 
+    def test_legacy_trace_is_sealed_and_post_seal_change_rejected(self):
+        trace_rel = "evals/healer/red_builds/B1/trace.json"
+        trace = self.repo / trace_rel
+        trace.write_text('{"tool_calls":[{"name":"original_fixture_tool"}]}')
+        report_path = self.repo / self.rows[0]["report"]
+        report = json.loads(report_path.read_text())
+        report["cases"][0]["trace_file"] = trace_rel
+        report_path.write_text(json.dumps(report))
+        git(self.repo, "add", ".")
+        git(self.repo, "commit", "-m", "Seal synthetic legacy trace")
+        self.pin = git(self.repo, "rev-parse", "HEAD")
+        receipt = self.prepare()
+        self.assertEqual(receipt["traces"][trace_rel], guard.digest(trace.read_bytes()))
+        trace.write_text('{"tool_calls":[{"name":"post_seal_tamper"}]}')
+        with self.assertRaisesRegex(ValueError, "Trace bytes differ"):
+            guard.validate(self.repo, self.pin)
+
     def test_proposal_before_label_pin_is_rejected(self):
         p = self.repo / "evals/healer/proposals/FIXTURE.txt"
         p.parent.mkdir(parents=True)

@@ -33,6 +33,16 @@ def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+def bundled_file(bundle, relative):
+    require(isinstance(relative, str), "Expected a relative bundle path.")
+    rel = Path(relative)
+    require(not rel.is_absolute() and ".." not in rel.parts, "Path escapes the prepared bundle.")
+    path = bundle / rel
+    require(path.is_file() and not path.is_symlink()
+            and path.resolve() == bundle.resolve() / rel,
+            "Bundle evidence must be a regular internal file.")
+    return path.resolve()
+
 class ObservedResponse:
     def __init__(self, response, event, finish):
         self.response, self.event, self.finish = response, event, finish
@@ -97,15 +107,25 @@ class Observer:
             raise
 
 def load_agent(bundle, out):
-    manifest = json.loads((bundle / "input-manifest.json").read_text())
-    source = bundle / "evals/agent/triage.py"
+    manifest = json.loads(bundled_file(bundle, "input-manifest.json").read_text())
+    source = bundled_file(bundle, "evals/agent/triage.py")
     require(digest(source.read_bytes()) == AGENT_SHA == manifest["agent_sha256"], "Baseline source identity mismatch.")
-    raw = (bundle / "builds.unlabeled.jsonl").read_bytes()
+    raw = bundled_file(bundle, "builds.unlabeled.jsonl").read_bytes()
     require(digest(raw) == manifest["unlabeled_sha256"], "Input bundle changed.")
     rows = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
-    require(len(rows) == 6 and no_labels(rows), "Expected six label-free input rows.")
+    require(len(rows) >= 6 and len(rows) == len(manifest["build_ids"])
+            and [r.get("build_id") for r in rows] == manifest["build_ids"]
+            and no_labels(rows), "Expected the exact sealed label-free cohort.")
+    trace_refs = set()
     for path, expected in manifest["reports"].items():
-        require(digest((bundle / path).read_bytes()) == expected, "Raw report changed after guard.")
+        report_raw = bundled_file(bundle, path).read_bytes()
+        require(digest(report_raw) == expected, "Raw report changed after guard.")
+        trace_refs.update(c["trace_file"] for c in json.loads(report_raw).get("cases", []) if c.get("trace_file"))
+    trace_hashes = manifest.get("traces", {})
+    require(isinstance(trace_hashes, dict) and set(trace_hashes) == trace_refs,
+            "Every referenced trace needs a sealed manifest digest.")
+    for path, expected in trace_hashes.items():
+        require(digest(bundled_file(bundle, path).read_bytes()) == expected, "Trace bytes changed after guard.")
     require(os.environ.get("OPENROUTER_API_KEY", "").strip(), "Missing approved provider key.")
     require(not out.exists(), "Existing attempt is export-only; do not silently repeat paid calls.")
     out.mkdir(parents=True)
@@ -119,8 +139,13 @@ def load_agent(bundle, out):
     return agent, observer, rows, manifest
 
 def review(agent, observer, report, out, run_url, run_id):
-    require(re.fullmatch(r"https://github.com/Leed131/paypilot-dz12/actions/runs/\d+", run_url),
+    require(re.fullmatch(r"https://github.com/Leed131/paypilot-dz1[23]/actions/runs/\d+", run_url),
             "Use the current GitHub run URL.")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    if repository:
+        require(repository in {"Leed131/paypilot-dz12", "Leed131/paypilot-dz13"}
+                and run_url.startswith("https://github.com/" + repository + "/actions/runs/"),
+                "Run evidence belongs to a different repository.")
     require(report.is_file() and not report.is_symlink(), "Current-run report must be a regular file.")
     raw = json.loads(report.read_text())
     require(not any(c.get("trace_file") for c in raw.get("cases", [])),
@@ -152,6 +177,7 @@ def review(agent, observer, report, out, run_url, run_id):
                                      "failed_case_ids": failing, "raw_starter_comment_preserved": True})
 
 def calibrate(agent, observer, rows, out):
+    require(len(rows) >= 10, "Full homework calibration needs at least ten sealed builds.")
     triage, heal = [], []
     for build in rows:
         bid = build["build_id"]
@@ -170,7 +196,7 @@ def calibrate(agent, observer, rows, out):
         agent._write_proposal_files(out / "proposals", bid, item)
         write(out / "heal.unlabeled.json", heal)
     write(out / "measurement-review-required.json", {
-        "logical_calls_planned": 12,
+        "logical_calls_planned": 2 * len(rows),
         "provider_attempts_are_observed_separately": True,
         "manual_diff_surface_audit_required": True,
         "reason": "Starter substring classifier does not cover every workflow/gate/runs/tolerance change.",

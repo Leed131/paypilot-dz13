@@ -1,0 +1,13 @@
+{
+  "schema": "l14-B10-startup-source-check-v1",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "checked_by": "Codex via primary pinned GitHub source; no native execution",
+  "findings": [
+    "app/config.py reads LLM_MODEL as an unrestricted environment string.",
+    "app/main.py startup validates defects/budget/DB and health reports configuration; it does not resolve or call the provider model.",
+    "app/agent/loop.py obtains get_provider inside _run_turn for /chat.",
+    "OpenAIProvider.__init__ verifies the key and selects model string; complete() sends model to the provider."
+  ],
+  "expected_experiment": "Invalid model should remain healthy and fail during /chat; actual outcome/cost/calls are recorded rather than fabricated.",
+  "actual_provider_calls": 0
+}

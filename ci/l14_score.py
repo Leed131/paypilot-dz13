@@ -13,15 +13,15 @@ def require(ok, message):
 def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-def score(root, out, labels_commit, official_scorer):
+def score(root, out, labels_commit, official_scorer, cohort_spec=None):
     spec = importlib.util.spec_from_file_location("l14_guard", Path(__file__).with_name("l14_guard.py"))
     guard = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(guard)
-    labels, _ = guard.validate(root, labels_commit)
+    labels, _ = guard.validate(root, labels_commit, cohort_spec)
     by_id = {r["build_id"]: r for r in labels}
     triage = json.loads((out / "triage.unlabeled.json").read_text())
     heal = json.loads((out / "heal.unlabeled.json").read_text())
-    require(len(triage) == len(heal) == 6
+    require(len(triage) == len(heal) == len(labels)
             and {r["build_id"] for r in triage} == set(by_id)
             and {r["build_id"] for r in heal} == set(by_id), "Incomplete calibration outputs.")
     for row in triage:
@@ -59,8 +59,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--labels-commit", required=True)
     parser.add_argument("--official-scorer", type=Path, required=True)
+    parser.add_argument("--cohort-spec")
     args = parser.parse_args()
-    score(args.root, args.out, args.labels_commit, args.official_scorer)
+    score(args.root, args.out, args.labels_commit, args.official_scorer, args.cohort_spec)
 
 if __name__ == "__main__":
     main()

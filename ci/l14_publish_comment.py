@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import urllib.request
 
-REPO = "Leed131/paypilot-dz12"
+REPO = "Leed131/paypilot-dz13"
 API = "https://api.github.com/repos/" + REPO
 
 def require(ok, message):

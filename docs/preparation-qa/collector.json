@@ -1,0 +1,26 @@
+{
+  "schema": "l14-homework-collector-offline-qa-v1",
+  "collector_sha256": "40210a34655ebf1bdfa0451cccb9bb8bf499fc05570f7172e691d096c1735820",
+  "test_sha256": "6e417596501e9e156aee24ef45c4b249bff6b717669cd96e0c51797d167f9b12",
+  "tests_passed": 13,
+  "python_39_grammar": true,
+  "native_Docker_calls": 0,
+  "network_calls": 0,
+  "model_calls": 0,
+  "Git_remote_writes": 0,
+  "secret_values_in_outputs": false,
+  "review": "An independent security review verified the corrected entrypoint and found no remaining material issue.",
+  "covered": [
+    "Fixed five controls retain mixed, all green and all red results",
+    "First chronological red is B7; fallback only when all five are green; human labels remain blank",
+    "Observed costs include unexpected green results; copied B7 is not double counted",
+    "B9 is restored even after a validation failure",
+    "After interruption, existing raw files recover without subprocess or model calls",
+    "Ambiguous intent permits export only; missing cost is not assumed to be zero",
+    "RAM key reaches only the isolated stand and is absent from eval environment and artifacts",
+    "Full answer and trace remain available beyond the report limit of 300 characters",
+    "Invalid model uses an explicit third Compose override",
+    "Own ORD-001 tool sequence is checked before paid execution",
+    "Python 3.9 grammar and actual CLI entrypoint return codes are verified"
+  ]
+}

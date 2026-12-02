@@ -1,0 +1,15 @@
+{
+  "schema": "l14-trace-capture-qa-v1",
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "command": "python3 -m unittest discover -s l14-homework-work/tests -p test_preserve_eval_traces.py -v",
+  "python39_syntax": true,
+  "helper_sha256": "36df4bf588b68c8da721d8bb9803e17f7e247368c5449aa4ea392a4fbc2f95db",
+  "network_calls": 0,
+  "model_calls": 0,
+  "docker_calls": 0,
+  "scope": "Local filesystem fixtures only; complete bytes/hashes, no source modification, missing source, credentials in traces/report/filename, symlink, oversize, malformed JSON.",
+  "helper_lines": 96,
+  "bounded_read_bytes": 2000001
+}

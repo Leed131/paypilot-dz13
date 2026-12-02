@@ -1,18 +1,20 @@
-"""Offline gate: six committed labels -> a label-free model bundle. No model calls."""
+"""Offline label-free bundle guard; lab-six or explicitly sealed full cohort."""
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+from types import SimpleNamespace
 
 BASELINE_AGENT_SHA = "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3"
 BUILD_IDS = {"B1", "B2", "B3", "B4", "B5", "B6"}
 LABELS = {"real_defect", "stale_case", "flaky", "environment"}
 ACTIONS = {"fix_system", "fix_case", "move_layer", "rerun"}
 BANNED_KEYS = {"label", "correct_action", "human_reason", "labeled_on", "label_source"}
-FACT_FIELDS = {"build_id", "case_id", "report", "failure_detail", "evidence", "pr_context"}
+FACT_FIELDS = ("build_id", "case_id", "report", "failure_detail", "evidence", "pr_context")
 VERSION_FIELDS = {"prompt_version", "set_hash", "profile", "judge_model", "rubric_version", "elapsed"}
 
 def require(ok, message):
@@ -47,8 +49,23 @@ def within(root, relative):
     require(resolved.is_file() and not (root / path).is_symlink(), "Evidence must be a regular file.")
     return resolved
 
-def validate(root, expected_labels_commit):
+def sealed_trace(root, relative, seals):
+    raw = within(root, relative).read_bytes()
+    for pin in set(seals):
+        require(git(root, "show", pin + ":" + relative) == raw,
+                "Trace bytes differ from an original/full label seal.")
+    return digest(raw)
+
+def validate(root, expected_labels_commit, cohort_spec=None):
     root = root.resolve()
+    if cohort_spec is not None:
+        spec = importlib.util.spec_from_file_location("l14_full_cohort", Path(__file__).with_name("l14_full_cohort.py"))
+        full = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(full)
+        # A separate full-cohort path preserves the original six-build review contract.
+        current = SimpleNamespace(**{name: globals()[name]
+            for name in ("require", "within", "sealed_trace", "git", "digest", "LABELS", "ACTIONS", "VERSION_FIELDS")})
+        return full.validate(root, expected_labels_commit, cohort_spec, current)
     require(re.fullmatch(r"[a-f0-9]{40}", expected_labels_commit or ""), "Set the reviewed six-label commit pin first.")
     labels_rel = "evals/healer/red_builds.jsonl"
     labels_raw = within(root, labels_rel).read_bytes()
@@ -60,7 +77,7 @@ def validate(root, expected_labels_commit):
             "Labels must be committed before any proposal file.")
     rows = [json.loads(line) for line in labels_raw.decode().splitlines() if line.strip()]
     require(len(rows) == 6 and {r.get("build_id") for r in rows} == BUILD_IDS, "Exactly B1 through B6 are required.")
-    hashes = {}
+    hashes, traces = {}, {}
     for row in rows:
         require(row.get("label") in LABELS and row.get("correct_action") in ACTIONS, "Incomplete human label/action.")
         require(re.fullmatch(r"\d{4}-\d{2}-\d{2}", row.get("labeled_on", "")), "Missing human label date.")
@@ -78,13 +95,15 @@ def validate(root, expected_labels_commit):
                 "Label metadata disagrees with the immutable report.")
         for case in report.get("cases", []):
             if case.get("trace_file"):
-                within(root, case["trace_file"])
+                trace = case["trace_file"]
+                traces[trace] = sealed_trace(root, trace, [expected_labels_commit])
         hashes[relative] = digest(raw)
     require(len(set(hashes.values())) == 6, "Duplicate raw report samples are not independent builds.")
-    return rows, {"labels_commit": expected_labels_commit, "labels_sha256": digest(labels_raw), "reports": hashes}
+    return rows, {"labels_commit": expected_labels_commit, "labels_sha256": digest(labels_raw),
+                  "reports": hashes, "traces": traces}
 
-def prepare(root, trusted_agent, out, labels_commit):
-    rows, receipt = validate(root, labels_commit)
+def prepare(root, trusted_agent, out, labels_commit, cohort_spec=None):
+    rows, receipt = validate(root, labels_commit, cohort_spec)
     require(digest(trusted_agent.read_bytes()) == BASELINE_AGENT_SHA, "Baseline agent source changed before measurement.")
     require(not out.exists(), "Use a fresh output directory; existing evidence is never overwritten.")
     out.mkdir(parents=True)
@@ -92,7 +111,7 @@ def prepare(root, trusted_agent, out, labels_commit):
     agent_dest.parent.mkdir(parents=True)
     shutil.copyfile(trusted_agent, agent_dest)
     sanitized = []
-    for row in sorted(rows, key=lambda r: r["build_id"]):
+    for row in sorted(rows, key=lambda r: int(r["build_id"][1:])):
         item = factual_row(row)
         relative = item["report"]
         dest = out / relative
@@ -105,11 +124,13 @@ def prepare(root, trusted_agent, out, labels_commit):
                 target = out / trace_rel
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(within(root, trace_rel), target)
+                require(digest(target.read_bytes()) == receipt["traces"][trace_rel],
+                        "Trace bytes changed during bundle preparation.")
         sanitized.append(item)
     payload = out / "builds.unlabeled.jsonl"
     payload.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sanitized), encoding="utf-8")
     receipt.update(schema="l14-model-input-bundle-v1", model_calls=0,
-                   agent_sha256=BASELINE_AGENT_SHA, build_ids=sorted(BUILD_IDS),
+                   agent_sha256=BASELINE_AGENT_SHA, build_ids=[r["build_id"] for r in sanitized],
                    unlabeled_sha256=digest(payload.read_bytes()),
                    excluded_groundtruth_fields=sorted(BANNED_KEYS))
     (out / "input-manifest.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
@@ -121,8 +142,9 @@ def main():
     parser.add_argument("--agent", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--labels-commit", required=True)
+    parser.add_argument("--cohort-spec", help="Committed full-cohort specification; absent keeps the lab-six contract.")
     args = parser.parse_args()
-    receipt = prepare(args.root, args.agent, args.out, args.labels_commit)
+    receipt = prepare(args.root, args.agent, args.out, args.labels_commit, args.cohort_spec)
     print(json.dumps({"guard": "passed_without_model_calls", "labels_commit": receipt["labels_commit"],
                       "builds": len(receipt["build_ids"])}))
 

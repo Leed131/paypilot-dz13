@@ -1,0 +1,71 @@
+{
+  "schema": "l14-full-cohort-preparation-qa-v1",
+  "actual_cohort_state": "No new labels or measurement outputs created. Example pins deliberately invalid.",
+  "tests": {
+    "command": "GITHUB_REPOSITORY=Leed131/paypilot-dz13 python3 -m unittest discover -s tests -p 'test_l14*.py' -v",
+    "tests_run": 31,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 3.073,
+    "fixture_scope": "Synthetic temporary local Git repositories only; no project Git or remote mutations.",
+    "stdout_file": "tests-ci-result.txt",
+    "stdout_sha256": "040be9937e04cb1a736fc530a71db10f02103fbcab29b4c14cd95dfb2e7756d8"
+  },
+  "network_calls": 0,
+  "model_calls": 0,
+  "baseline_agent_byte_identical": true,
+  "official_scorer_byte_identical": true,
+  "source_sha256": {
+    "ci/l14_guard.py": "46fb93e1dc78117094399bdfcfbe6137b008df2795691c067bca951cdda6037c",
+    "ci/l14_full_cohort.py": "e649a41fe801321fad3e0cb213e2a8cc295be4bd0bcbca12a313e9fd613631c3",
+    "ci/l14_compute.py": "9ec0af5c39a26ba5afdcdde3833f986f0b2308d1c92b2a81f1c0df647419e549",
+    "ci/l14_score.py": "6708bee460d880a64ce7c715014d98adaae002f89be75a89ea82ee935d33a236",
+    "tests/test_l14_full_cohort.py": "b888083b40ac75cbc6f4fa818e5469ca36c49a4d9e5b08b952c21e066563d893",
+    "evals/agent/triage.py": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+    "scripts/heal_report.py": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5",
+    "tests/test_l14_integration.py": "f5368c386c279808f317f1e492b48b1912e5e2d05253c114f0b46833ebf7a896"
+  },
+  "workspace_runner_note": "pytest unavailable in this workspace; equivalent stdlib unittest suite passed, no dependency installation.",
+  "existing_integration_test_sha256": "f5368c386c279808f317f1e492b48b1912e5e2d05253c114f0b46833ebf7a896",
+  "existing_integration_tests_unchanged": false,
+  "pre_trace_seal_verification": {
+    "tests": {
+      "command": "python3 -m unittest discover -s tests -p 'test_l14*.py' -v",
+      "tests_run": 25,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 1.947,
+      "fixture_scope": "Synthetic temporary local Git repositories only; no project Git or remote mutations."
+    },
+    "ci_environment_recheck": {
+      "command": "GITHUB_REPOSITORY=Leed131/paypilot-dz13 python3 -m unittest discover -s tests -p 'test_l14*.py' -v",
+      "tests_run": 25,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 1.764,
+      "result": "Existing literal PR_BODY fixture already isolates os.environ with clear=True, so no production or fixture code change was necessary."
+    },
+    "source_sha256": {
+      "ci/l14_guard.py": "cb313268a9d0615cc5f544fafa263e1d0d3c496878b93e99aa36fd5c09cce02c",
+      "ci/l14_full_cohort.py": "2afd7d84b4a991de75ca93dcf7ee85bcb707d97dd8b8824321d462d804cfb87f",
+      "ci/l14_compute.py": "9fbe0cbbe032e854afc9487b18964b9baa3e599b477a6cf02a1e819ea1d0f05f",
+      "ci/l14_score.py": "6708bee460d880a64ce7c715014d98adaae002f89be75a89ea82ee935d33a236",
+      "tests/test_l14_full_cohort.py": "d5f18dcf1b8a45a28e5e03084cab893cde2d2b280138510d1d86b29b710361ef",
+      "evals/agent/triage.py": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+      "scripts/heal_report.py": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5"
+    }
+  },
+  "trace_integrity": {
+    "guard": "Every referenced trace matches both its original per-build seal and full-cohort seal; legacy traces match the lab seal.",
+    "manifest": "SHA256 map for all referenced traces is carried in input-manifest.json.",
+    "compute": "Before agent import/provider use, all trace references, regular canonical internal paths and digests are revalidated. Manifest, unlabeled input and pinned agent path are checked too, preventing a same-byte agent symlink from changing its ROOT.",
+    "tests": [
+      "Unchanged legacy/full trace accepted",
+      "Post-seal source trace edit rejected",
+      "New full seal cannot hide changed original trace",
+      "Prepared bundle trace edit rejected before agent import",
+      "Prepared matching-byte external symlink rejected",
+      "Same-byte agent symlink rejected before import, preventing unvalidated context ROOT"
+    ]
+  }
+}

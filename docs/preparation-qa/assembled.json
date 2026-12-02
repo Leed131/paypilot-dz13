@@ -1,0 +1,21 @@
+{
+  "schema": "l14-homework-assembled-preparation-v1",
+  "tests": {
+    "command": "GITHUB_REPOSITORY=Leed131/paypilot-dz13 python3 -m unittest discover -s l14-homework-work/assembled/tests -p 'test_*.py' -v",
+    "tests_run": 63,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 3.44
+  },
+  "actual_external_network_calls": 0,
+  "actual_model_calls": 0,
+  "actual_Docker_calls": 0,
+  "new_human_labels": 0,
+  "new_red_reports": 0,
+  "source_repository": "Leed131/paypilot-dz12",
+  "target_repository": "Leed131/paypilot-dz13",
+  "wrapper_sha256": "2001d232ef5ae528bf17b575a5484244d1c3ada23d8f2f3895d4f5030e81c672",
+  "baseline_agent_sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+  "official_scorer_sha256": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5",
+  "fixture_scope": "Temporary mocked fixtures; no generated fixture is a cohort build."
+}
