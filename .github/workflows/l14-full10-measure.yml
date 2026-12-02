@@ -1,0 +1,157 @@
+name: L14 full10 sealed measurement
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# One paid intent. A later manual dispatch is rejected before receiving the key.
+concurrency:
+  group: l14-full10-20261202-01
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.repository == 'Leed131/paypilot-dz13' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    # Covers the unchanged baseline's worst-case retry ceiling plus artifact export.
+    timeout-minutes: 100
+    env:
+      L14_TRUSTED_COMMIT: e1783e997f7712d44f02bf30b560907a8381be41
+      L14_LABELS_COMMIT: c5f05ecffe81eb8c8b09f8f99db742672de0870a
+      L14_COHORT_SPEC: evals/healer/cohorts/full10-20261202-01.json
+      L14_MEASUREMENT_ID: full10-20261202-01
+    steps:
+      - name: Checkout the reviewed guard, baseline and scorer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.L14_TRUSTED_COMMIT }}
+          path: trusted
+          persist-credentials: false
+      - name: Checkout the committed cohort and its history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reject a repeated paid intent before exposing the provider key
+        id: once
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          assert os.environ['GITHUB_REPOSITORY'] == 'Leed131/paypilot-dz13'
+          assert os.environ['GITHUB_REF'] == 'refs/heads/main'
+          assert os.environ['GITHUB_RUN_ATTEMPT'] == '1'
+          run_id = int(os.environ['GITHUB_RUN_ID'])
+          url = ('https://api.github.com/repos/Leed131/paypilot-dz13/actions/workflows/'
+                 'l14-full10-measure.yml/runs?per_page=100')
+          request = urllib.request.Request(url, headers={
+              'Accept': 'application/vnd.github+json',
+              'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'],
+              'X-GitHub-Api-Version': '2022-11-28'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              data = json.load(response)
+          runs = data.get('workflow_runs')
+          assert data.get('total_count') == 1 and isinstance(runs, list) and len(runs) == 1, (
+              'This workflow already has an intent, or its history cannot be verified. No paid call is allowed.')
+          current = runs[0]
+          assert current['id'] == run_id and current['event'] == 'workflow_dispatch'
+          assert current['head_branch'] == 'main' and current['head_sha'] == os.environ['GITHUB_SHA']
+          receipt = {'schema': 'l14-single-paid-intent-v1', 'repository': os.environ['GITHUB_REPOSITORY'],
+                     'run_id': run_id, 'run_attempt': 1, 'source_commit': os.environ['GITHUB_SHA'],
+                     'measurement_id': os.environ['L14_MEASUREMENT_ID'], 'prior_runs': 0,
+                     'logical_calls_planned': 20, 'provider_http_attempts_maximum': 80,
+                     'historical_lab_six_is_not_rewritten': True}
+          Path('_l14-full10-preflight.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print('Verified the first and only full10 paid intent; provider key not used.')
+          PY
+      - name: Verify the full human seal and prepare label-free inputs offline
+        id: guard
+        run: >-
+          python3 trusted/ci/l14_guard.py --root candidate
+          --agent trusted/evals/agent/triage.py --out _l14-full10-bundle
+          --labels-commit "$L14_LABELS_COMMIT" --cohort-spec "$L14_COHORT_SPEC"
+      - name: Measure all ten builds with the unchanged kit baseline
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ""
+          OPENAI_API_KEY: ""
+          TRIAGE_MODEL: anthropic/claude-haiku-5.5
+          L14_ALLOW_CALIBRATION: explicit-once
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: >-
+          python3 trusted/ci/l14_compute.py calibrate
+          --bundle _l14-full10-bundle --out _l14-full10-output
+      - name: Join human labels only after generation and calculate the kit metrics
+        run: >-
+          python3 trusted/ci/l14_score.py --root candidate --out _l14-full10-output
+          --labels-commit "$L14_LABELS_COMMIT" --cohort-spec "$L14_COHORT_SPEC"
+          --official-scorer trusted/scripts/heal_report.py
+      - name: Bound and scan complete or partial evidence before upload
+        id: artifact_guard
+        if: always() && steps.once.outcome == 'success'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, stat
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          stage = root / '_l14-full10-artifact'
+          assert not stage.exists(), 'Never overwrite evidence.'
+          sources = [root / '_l14-full10-preflight.json']
+          for name in ('_l14-full10-bundle', '_l14-full10-output'):
+              directory = root / name
+              if directory.exists():
+                  assert directory.is_dir() and not directory.is_symlink()
+                  sources += sorted(p for p in directory.rglob('*') if not p.is_dir() or p.is_symlink())
+          assert len(sources) <= 1000
+          secret = os.environ.get('OPENROUTER_API_KEY', '').encode()
+          forbidden = tuple(x for x in (secret, b'sk-or-v1-', b'sk-ant-', b'sk-proj-') if x)
+          total, payloads, manifest = 0, [], []
+          for path in sources:
+              assert not path.is_symlink() and root in path.resolve().parents
+              assert all(not p.is_symlink() for p in path.parents if p != root)
+              assert stat.S_ISREG(path.stat().st_mode) and path.stat().st_size <= 2000000
+              raw = path.read_bytes()
+              total += len(raw)
+              assert total <= 25000000
+              relative = path.relative_to(root)
+              assert len(str(relative)) <= 500
+              assert not any(token in raw or token in str(relative).encode() for token in forbidden), (
+                  'Credential-like evidence; upload blocked.')
+              payloads.append((relative, raw))
+              manifest.append({'path': str(relative), 'bytes': len(raw),
+                               'sha256': hashlib.sha256(raw).hexdigest()})
+          stage.mkdir()
+          for relative, raw in payloads:
+              target = stage / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(raw)
+          identity = {'schema': 'l14-full10-artifact-v1', 'run_id': os.environ['GITHUB_RUN_ID'],
+                      'source_commit': os.environ['GITHUB_SHA'],
+                      'trusted_code_commit': os.environ['L14_TRUSTED_COMMIT'],
+                      'labels_commit': os.environ['L14_LABELS_COMMIT'],
+                      'measurement_id': os.environ['L14_MEASUREMENT_ID'],
+                      'contains_partial_output': not (root / '_l14-full10-output/score.json').exists(),
+                      'files': manifest}
+          (stage / 'artifact-identity.json').write_text(json.dumps(identity, indent=2) + '\n')
+          print('Preserved %d bounded evidence files; inspect attempt.json before any further action.' % len(manifest))
+          PY
+      - name: Preserve the sealed input bundle, proposals, metrics and observed HTTP attempts
+        if: always() && steps.artifact_guard.outcome == 'success'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: l14-full10-measurement-${{ github.run_id }}
+          path: _l14-full10-artifact/
+          if-no-files-found: error
+          retention-days: 90

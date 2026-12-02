@@ -1,0 +1,33 @@
+{
+  "schema": "l14-full-cohort-v1",
+  "measurement_id": "full10-20261202-01",
+  "labels_commit": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+  "lab_labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "build_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+  ],
+  "output_namespace": "evals/healer/measurements/full10-20261202-01",
+  "origin_labels_commits": {
+    "B1": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B2": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B3": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B4": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B5": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B6": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B7": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+    "B8": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+    "B9": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+    "B10": "c5f05ecffe81eb8c8b09f8f99db742672de0870a"
+  },
+  "cohort_design": "Historical lab six plus four newly collected participant-labeled native builds; B8 repeats D19 on a new run, so 10 reports are not 10 independent defect families.",
+  "forecast_source": "Original participant answer: не знаю. No retrospective numeric forecast."
+}

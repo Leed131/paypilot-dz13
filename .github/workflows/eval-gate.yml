@@ -162,7 +162,8 @@ jobs:
       comment_sha256: ${{ steps.comment_identity.outputs.sha256 }}
     env:
       L14_TRUSTED_COMMIT: "e1783e997f7712d44f02bf30b560907a8381be41"
-      L14_LABELS_COMMIT: "dbdc4b1baada928087b8dc7c6438e3bca99c7d16"
+      L14_LABELS_COMMIT: "c5f05ecffe81eb8c8b09f8f99db742672de0870a"
+      L14_COHORT_SPEC: "evals/healer/cohorts/full10-20261202-01.json"
     steps:
       - name: Checkout reviewed code, never candidate executable code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -181,11 +182,11 @@ jobs:
         with:
           name: eval-report
           path: _l14-daily
-      - name: Verify six committed labels and prepare label-free model bundle
+      - name: Verify ten committed labels and prepare label-free model bundle
         run: >-
           python3 trusted/ci/l14_guard.py --root candidate
           --agent trusted/evals/agent/triage.py --out _l14-bundle
-          --labels-commit "$L14_LABELS_COMMIT"
+          --labels-commit "$L14_LABELS_COMMIT" --cohort-spec "$L14_COHORT_SPEC"
       - name: Run baseline review with the approved provider
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
