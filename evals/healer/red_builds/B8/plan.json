@@ -1,0 +1,28 @@
+{
+  "case_ids": [
+    "DIS-006"
+  ],
+  "set_hash": "d0ce96bbdb45",
+  "agent_calls": 1,
+  "judge_calls": 0,
+  "unit_sources": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "found",
+      "tests": 6
+    },
+    "generated": {
+      "status": "found",
+      "tests": 26
+    }
+  },
+  "contracts": {
+    "DIS-006": {
+      "assertion": "tool_result_flag",
+      "oracle": "engine",
+      "expected_tool_calls": null,
+      "expected_output": "check_dispute_eligibility.eligible = false",
+      "reference": null
+    }
+  }
+}

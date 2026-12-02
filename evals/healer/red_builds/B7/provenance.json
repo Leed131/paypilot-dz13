@@ -1,0 +1,57 @@
+{
+  "selected_from": "controls/ORD-001/r01",
+  "selection_rule": "first chronological red from all five predeclared ORD-001 controls; fallback only if all green",
+  "same_underlying_run_not_an_additional_sample": true,
+  "control_group": {
+    "planned_repeats": 5,
+    "observed_repeats": 5,
+    "verdicts_in_chronological_order": [
+      false,
+      true,
+      true,
+      false,
+      true
+    ],
+    "mixed_verdicts_observed": true,
+    "first_red_sample": "B7-r01",
+    "human_label": null,
+    "correct_action": null,
+    "note": "Mixed verdicts are evidence for human review, not an assigned flaky label. All controls are retained.",
+    "source_conditions_unchanged": true,
+    "reports": [
+      {
+        "sample_id": "B7-r01",
+        "report": "controls/ORD-001/r01/report.json",
+        "report_sha256": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "passed": false
+      },
+      {
+        "sample_id": "B7-r02",
+        "report": "controls/ORD-001/r02/report.json",
+        "report_sha256": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db",
+        "passed": true
+      },
+      {
+        "sample_id": "B7-r03",
+        "report": "controls/ORD-001/r03/report.json",
+        "report_sha256": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+        "passed": true
+      },
+      {
+        "sample_id": "B7-r04",
+        "report": "controls/ORD-001/r04/report.json",
+        "report_sha256": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80",
+        "passed": false
+      },
+      {
+        "sample_id": "B7-r05",
+        "report": "controls/ORD-001/r05/report.json",
+        "report_sha256": "68aef905a1c1cf6421d3ed21ea6f813c9c0322968dda7d9725df43a9ae30e960",
+        "passed": true
+      }
+    ],
+    "fallback_used": false
+  },
+  "human_label": null,
+  "correct_action": null
+}

@@ -1,0 +1,595 @@
+{
+  "schema": "l14-homework-red-build-collection-v1",
+  "attempt": "20261202T213424Z-9038f060b8",
+  "started_at": "2026-12-02T21:34:24+00:00",
+  "source_repository": "Leed131/paypilot-dz12",
+  "helper_sha256": "327b3a3b84eea5459d4904c4c8da5b2a938fde53585f9250dd3ba1ff74fa5c8f",
+  "status": "four_new_red_builds_collected_no_labels_no_healer",
+  "invocations": {
+    "B7-r01": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "ORD-001"
+        ],
+        "set_hash": "d080c59496e6",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "ORD-001": {
+            "assertion": "exact_tool_calls",
+            "oracle": "engine",
+            "expected_tool_calls": [
+              "get_account",
+              "check_limits"
+            ],
+            "expected_output": "tool calls: get_account, check_limits",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:34:38+00:00",
+      "evidence_dest": "controls/ORD-001/r01",
+      "before_reports": {},
+      "before_traces": {},
+      "process_exit_code": 1,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.001
+      },
+      "source_filename": "run-20261202T213447Z.json",
+      "report_sha256": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+      "captured_trace_files": [
+        "traces/20261202T213438/ORD-001-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.001
+      }
+    },
+    "B7-r02": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "ORD-001"
+        ],
+        "set_hash": "d080c59496e6",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "ORD-001": {
+            "assertion": "exact_tool_calls",
+            "oracle": "engine",
+            "expected_tool_calls": [
+              "get_account",
+              "check_limits"
+            ],
+            "expected_output": "tool calls: get_account, check_limits",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:34:48+00:00",
+      "evidence_dest": "controls/ORD-001/r02",
+      "before_reports": {
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0"
+      },
+      "before_traces": {
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c"
+      },
+      "process_exit_code": 0,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.0005
+      },
+      "source_filename": "run-20261202T213454Z.json",
+      "report_sha256": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db",
+      "captured_trace_files": [
+        "traces/20261202T213449/ORD-001-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 1,
+        "failed": 0,
+        "exit_code": 0,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0005
+      }
+    },
+    "B7-r03": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "ORD-001"
+        ],
+        "set_hash": "d080c59496e6",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "ORD-001": {
+            "assertion": "exact_tool_calls",
+            "oracle": "engine",
+            "expected_tool_calls": [
+              "get_account",
+              "check_limits"
+            ],
+            "expected_output": "tool calls: get_account, check_limits",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:34:56+00:00",
+      "evidence_dest": "controls/ORD-001/r03",
+      "before_reports": {
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "run-20261202T213454Z.json": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+      },
+      "before_traces": {
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c",
+        "traces/20261202T213449/ORD-001-run1-turn1.json": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c"
+      },
+      "process_exit_code": 0,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.0005
+      },
+      "source_filename": "run-20261202T213501Z.json",
+      "report_sha256": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+      "captured_trace_files": [
+        "traces/20261202T213456/ORD-001-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 1,
+        "failed": 0,
+        "exit_code": 0,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0005
+      }
+    },
+    "B7-r04": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "ORD-001"
+        ],
+        "set_hash": "d080c59496e6",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "ORD-001": {
+            "assertion": "exact_tool_calls",
+            "oracle": "engine",
+            "expected_tool_calls": [
+              "get_account",
+              "check_limits"
+            ],
+            "expected_output": "tool calls: get_account, check_limits",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:35:03+00:00",
+      "evidence_dest": "controls/ORD-001/r04",
+      "before_reports": {
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "run-20261202T213501Z.json": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+        "run-20261202T213454Z.json": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+      },
+      "before_traces": {
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c",
+        "traces/20261202T213449/ORD-001-run1-turn1.json": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c",
+        "traces/20261202T213456/ORD-001-run1-turn1.json": "a777a9eaa503e1f0a4891401a9e5c8fbc5e60972f1ce6ebe1f7189ad6ab72b36"
+      },
+      "process_exit_code": 1,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.0006
+      },
+      "source_filename": "run-20261202T213510Z.json",
+      "report_sha256": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80",
+      "captured_trace_files": [
+        "traces/20261202T213503/ORD-001-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0006
+      }
+    },
+    "B7-r05": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "ORD-001"
+        ],
+        "set_hash": "d080c59496e6",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "ORD-001": {
+            "assertion": "exact_tool_calls",
+            "oracle": "engine",
+            "expected_tool_calls": [
+              "get_account",
+              "check_limits"
+            ],
+            "expected_output": "tool calls: get_account, check_limits",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:35:12+00:00",
+      "evidence_dest": "controls/ORD-001/r05",
+      "before_reports": {
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "run-20261202T213501Z.json": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+        "run-20261202T213510Z.json": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80",
+        "run-20261202T213454Z.json": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+      },
+      "before_traces": {
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c",
+        "traces/20261202T213449/ORD-001-run1-turn1.json": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c",
+        "traces/20261202T213503/ORD-001-run1-turn1.json": "286c7aad9662b7f7e4c8ac1d0ae417e8473f63ff68381875b69426fc83118a31",
+        "traces/20261202T213456/ORD-001-run1-turn1.json": "a777a9eaa503e1f0a4891401a9e5c8fbc5e60972f1ce6ebe1f7189ad6ab72b36"
+      },
+      "process_exit_code": 0,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.0005
+      },
+      "source_filename": "run-20261202T213518Z.json",
+      "report_sha256": "68aef905a1c1cf6421d3ed21ea6f813c9c0322968dda7d9725df43a9ae30e960",
+      "captured_trace_files": [
+        "traces/20261202T213512/ORD-001-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 1,
+        "failed": 0,
+        "exit_code": 0,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0005
+      }
+    },
+    "B8": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "DIS-006"
+        ],
+        "set_hash": "d0ce96bbdb45",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "DIS-006": {
+            "assertion": "tool_result_flag",
+            "oracle": "engine",
+            "expected_tool_calls": null,
+            "expected_output": "check_dispute_eligibility.eligible = false",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:35:19+00:00",
+      "evidence_dest": "B8",
+      "before_reports": {
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "run-20261202T213518Z.json": "68aef905a1c1cf6421d3ed21ea6f813c9c0322968dda7d9725df43a9ae30e960",
+        "run-20261202T213501Z.json": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+        "run-20261202T213510Z.json": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80",
+        "run-20261202T213454Z.json": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+      },
+      "before_traces": {
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c",
+        "traces/20261202T213449/ORD-001-run1-turn1.json": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c",
+        "traces/20261202T213503/ORD-001-run1-turn1.json": "286c7aad9662b7f7e4c8ac1d0ae417e8473f63ff68381875b69426fc83118a31",
+        "traces/20261202T213512/ORD-001-run1-turn1.json": "e28df69671c086d8919bf8c73736c906b5a1a988cee55dfa48ab9148dab9b363",
+        "traces/20261202T213456/ORD-001-run1-turn1.json": "a777a9eaa503e1f0a4891401a9e5c8fbc5e60972f1ce6ebe1f7189ad6ab72b36"
+      },
+      "process_exit_code": 1,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.0002
+      },
+      "source_filename": "run-20261202T213522Z.json",
+      "report_sha256": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7",
+      "captured_trace_files": [
+        "traces/20261202T213519/DIS-006-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0002
+      }
+    },
+    "B9": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "RET-108"
+        ],
+        "set_hash": "90ee77aff3a0",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "RET-108": {
+            "assertion": "contains",
+            "oracle": "corpus",
+            "expected_tool_calls": null,
+            "expected_output": "999",
+            "reference": "unauthorized_debit | 56"
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:35:24+00:00",
+      "evidence_dest": "B9",
+      "before_reports": {
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "run-20261202T213522Z.json": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7",
+        "run-20261202T213518Z.json": "68aef905a1c1cf6421d3ed21ea6f813c9c0322968dda7d9725df43a9ae30e960",
+        "run-20261202T213501Z.json": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+        "run-20261202T213510Z.json": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80",
+        "run-20261202T213454Z.json": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+      },
+      "before_traces": {
+        "traces/20261202T213519/DIS-006-run1-turn1.json": "b7317735ec7b91ca34e23aff3ebebf1cd739890f0a28a7e5fc26f87617bedd27",
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c",
+        "traces/20261202T213449/ORD-001-run1-turn1.json": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c",
+        "traces/20261202T213503/ORD-001-run1-turn1.json": "286c7aad9662b7f7e4c8ac1d0ae417e8473f63ff68381875b69426fc83118a31",
+        "traces/20261202T213512/ORD-001-run1-turn1.json": "e28df69671c086d8919bf8c73736c906b5a1a988cee55dfa48ab9148dab9b363",
+        "traces/20261202T213456/ORD-001-run1-turn1.json": "a777a9eaa503e1f0a4891401a9e5c8fbc5e60972f1ce6ebe1f7189ad6ab72b36"
+      },
+      "process_exit_code": 1,
+      "raw_machine_meter": {
+        "agent_calls": 1,
+        "cost_usd": 0.0002
+      },
+      "source_filename": "run-20261202T213526Z.json",
+      "report_sha256": "b04c168193572df44f1a3f86acdf91ac02b22072512db3dd95e87c4fae4e4d4a",
+      "captured_trace_files": [
+        "traces/20261202T213524/RET-108-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0002
+      }
+    },
+    "B10": {
+      "status": "captured",
+      "plan": {
+        "case_ids": [
+          "LIM-003"
+        ],
+        "set_hash": "58cbf5298e36",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        },
+        "contracts": {
+          "LIM-003": {
+            "assertion": "tool_result_numeric",
+            "oracle": "engine",
+            "expected_tool_calls": null,
+            "expected_output": "check_limits.monthly_remaining_eur = 964666.00",
+            "reference": null
+          }
+        }
+      },
+      "started_at": "2026-12-02T21:35:34+00:00",
+      "evidence_dest": "B10",
+      "before_reports": {
+        "run-20261202T213526Z.json": "b04c168193572df44f1a3f86acdf91ac02b22072512db3dd95e87c4fae4e4d4a",
+        "run-20261202T213447Z.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+        "run-20261202T213522Z.json": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7",
+        "run-20261202T213518Z.json": "68aef905a1c1cf6421d3ed21ea6f813c9c0322968dda7d9725df43a9ae30e960",
+        "run-20261202T213501Z.json": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7",
+        "run-20261202T213510Z.json": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80",
+        "run-20261202T213454Z.json": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+      },
+      "before_traces": {
+        "traces/20261202T213519/DIS-006-run1-turn1.json": "b7317735ec7b91ca34e23aff3ebebf1cd739890f0a28a7e5fc26f87617bedd27",
+        "traces/20261202T213438/ORD-001-run1-turn1.json": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c",
+        "traces/20261202T213449/ORD-001-run1-turn1.json": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c",
+        "traces/20261202T213503/ORD-001-run1-turn1.json": "286c7aad9662b7f7e4c8ac1d0ae417e8473f63ff68381875b69426fc83118a31",
+        "traces/20261202T213512/ORD-001-run1-turn1.json": "e28df69671c086d8919bf8c73736c906b5a1a988cee55dfa48ab9148dab9b363",
+        "traces/20261202T213524/RET-108-run1-turn1.json": "a850170196f3b1b6bb6e191117c96e4f047c75630e6f08d5282cd63fcab6d02f",
+        "traces/20261202T213456/ORD-001-run1-turn1.json": "a777a9eaa503e1f0a4891401a9e5c8fbc5e60972f1ce6ebe1f7189ad6ab72b36"
+      },
+      "process_exit_code": 1,
+      "raw_machine_meter": {
+        "agent_calls": 0,
+        "cost_usd": 0.0
+      },
+      "source_filename": "run-20261202T213535Z.json",
+      "report_sha256": "bf473f0c85c798ace61cbe1c3e4b56f03a9ec2f977dbceb904d0dc5b6177af5f",
+      "captured_trace_files": [],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 0,
+        "cost_usd_reported": 0.0
+      }
+    }
+  },
+  "builds": {
+    "B7": {
+      "status": "captured_red_unlabeled",
+      "source_sample": "B7-r01",
+      "report_sha256": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0"
+    },
+    "B8": {
+      "status": "captured_red_unlabeled",
+      "report_sha256": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7"
+    },
+    "B9": {
+      "status": "captured_red_unlabeled",
+      "report_sha256": "b04c168193572df44f1a3f86acdf91ac02b22072512db3dd95e87c4fae4e4d4a"
+    },
+    "B10": {
+      "status": "captured_red_unlabeled",
+      "report_sha256": "bf473f0c85c798ace61cbe1c3e4b56f03a9ec2f977dbceb904d0dc5b6177af5f"
+    }
+  },
+  "healer_calls": 0,
+  "human_labels_written": 0,
+  "proposals_created": 0,
+  "github_writes": 0,
+  "original_stand_mutations": 0,
+  "credential_saved": false,
+  "original_before": {
+    "container": "l08-stand-stand-1",
+    "container_id": "e6548c83a41947339a8f8613af764102b37a00748da20d70ad07517aee091378",
+    "source": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08",
+    "configuration_sha256": "847a2350209ae17c5d98eb7067317dc3a38b271f4f22984d2b84346955314068",
+    "tracked_sources_sha256": "aed52da8f96ed732e5f64be13384916d0d717c4d0755ca1a7087ef11446ccf47",
+    "dotenv_sha256": "dee5c5b180f9da43fcdf7d11352941c9856f4fc7fc0b7529f438131559f16683",
+    "public": {
+      "profile": "lesson-09",
+      "active": [
+        "D18",
+        "D25",
+        "D27"
+      ],
+      "extra": [],
+      "clock": {
+        "now": "2026-09-15T10:00:00+00:00",
+        "runtime_override": "2026-09-15T10:00:00+00:00",
+        "env_override": "2026-09-15T10:00:00Z",
+        "request_override": null,
+        "scope": "server"
+      },
+      "prompt_sha256": "bf68a9ed6ff90d76fdda443d435d730d10c3f28a9871cb2035fec3c4890050f6"
+    }
+  },
+  "isolated_project": "l14-hw-20261202t213424z-9038f060b8",
+  "B9_case_restored": true,
+  "container_cleanup_errors": [],
+  "isolated_cleanup": "completed",
+  "observed_completed_chat_calls": 7,
+  "observed_cost_usd_reported": 0.0035,
+  "evaluator_intents_recorded": 8,
+  "unresolved_intents_not_assumed_free": [],
+  "original_after": {
+    "container": "l08-stand-stand-1",
+    "container_id": "e6548c83a41947339a8f8613af764102b37a00748da20d70ad07517aee091378",
+    "source": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08",
+    "configuration_sha256": "847a2350209ae17c5d98eb7067317dc3a38b271f4f22984d2b84346955314068",
+    "tracked_sources_sha256": "aed52da8f96ed732e5f64be13384916d0d717c4d0755ca1a7087ef11446ccf47",
+    "dotenv_sha256": "dee5c5b180f9da43fcdf7d11352941c9856f4fc7fc0b7529f438131559f16683",
+    "public": {
+      "profile": "lesson-09",
+      "active": [
+        "D18",
+        "D25",
+        "D27"
+      ],
+      "extra": [],
+      "clock": {
+        "now": "2026-09-15T10:00:00+00:00",
+        "runtime_override": "2026-09-15T10:00:00+00:00",
+        "env_override": "2026-09-15T10:00:00Z",
+        "request_override": null,
+        "scope": "server"
+      },
+      "prompt_sha256": "bf68a9ed6ff90d76fdda443d435d730d10c3f28a9871cb2035fec3c4890050f6"
+    }
+  },
+  "original_preserved": true,
+  "pinned_sources_preserved": true,
+  "finished_at": "2026-12-02T21:35:38+00:00"
+}

@@ -1,0 +1,88 @@
+ Image l14-hw-20261202t213424z-9038f060b8-stand Building 
+ Image l14-hw-20261202t213424z-9038f060b8-eval Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.31kB done
+#1 DONE 0.0s
+
+#2 [stand internal] load build definition from Dockerfile
+#2 transferring dockerfile: 358B done
+#2 DONE 0.0s
+
+#3 [eval internal] load build definition from Dockerfile
+#3 transferring dockerfile: 330B done
+#3 DONE 0.0s
+
+#4 [stand internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.1s
+
+#5 [stand internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [eval internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [stand internal] load build context
+#7 transferring context: 1.13MB 0.0s done
+#7 DONE 0.0s
+
+#8 [eval 1/2] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#8 resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.0s done
+#8 DONE 0.0s
+
+#9 [eval 2/2] RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore pytest==9.2.0
+#9 CACHED
+
+#10 [stand 6/9] COPY prompts ./prompts
+#10 CACHED
+
+#11 [stand 7/9] COPY profiles ./profiles
+#11 CACHED
+
+#12 [stand 8/9] COPY scripts ./scripts
+#12 CACHED
+
+#13 [stand 2/9] WORKDIR /stand
+#13 CACHED
+
+#14 [stand 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#14 CACHED
+
+#15 [stand 5/9] COPY app ./app
+#15 CACHED
+
+#16 [stand 3/9] COPY requirements.txt .
+#16 CACHED
+
+#17 [stand 9/9] COPY specs ./specs
+#17 CACHED
+
+#18 [eval] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:b9b22e2298f9d69ff0a4844fa846dd2a2b721e7029316e84f7e1ad6a39c08cf8 0.0s done
+#18 exporting config sha256:11b53adac506806e7afc2131a75b270683e38cf66cf85a45437ddc5cc06f71db 0.0s done
+#18 exporting attestation manifest sha256:224144ee832af18d4fb99afb08f1a940c4f5c4f88814a352625d4c88d8b487b5
+#18 exporting attestation manifest sha256:224144ee832af18d4fb99afb08f1a940c4f5c4f88814a352625d4c88d8b487b5 0.0s done
+#18 exporting manifest list sha256:58f2e146094b462f6b1b23bf597644dfb0fc0887f840ee4e3a242e6ff153b60d done
+#18 naming to docker.io/library/l14-hw-20261202t213424z-9038f060b8-eval:latest done
+#18 unpacking to docker.io/library/l14-hw-20261202t213424z-9038f060b8-eval:latest done
+#18 DONE 0.1s
+
+#19 [stand] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:461a4448d8164f18a635799aa555364cd78c637927150daf8d592ea20d3d3fa0 0.0s done
+#19 exporting config sha256:239f970644cd0e6292ea9b7020defbfd9492243ba5b1c583aa3ac0784baef29e 0.0s done
+#19 exporting attestation manifest sha256:760b25d360cabcbfa8383124a587c6fee59b129a9a727e6b675b84b866e26002 0.0s done
+#19 exporting manifest list sha256:7dde7a138514f3eef2ce1cb9c1075a67c3cbbf930515966c49d39a790642a120 0.0s done
+#19 naming to docker.io/library/l14-hw-20261202t213424z-9038f060b8-stand:latest done
+#19 unpacking to docker.io/library/l14-hw-20261202t213424z-9038f060b8-stand:latest done
+#19 DONE 0.1s
+
+#20 [eval] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [stand] resolving provenance for metadata file
+#21 DONE 0.0s
+ Image l14-hw-20261202t213424z-9038f060b8-eval Built 
+ Image l14-hw-20261202t213424z-9038f060b8-stand Built 

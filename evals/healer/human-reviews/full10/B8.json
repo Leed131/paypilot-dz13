@@ -1,0 +1,9 @@
+{
+  "build_id": "B8",
+  "labeled_on": "2026-12-02",
+  "source": "participant reply in this conversation",
+  "participant_answer_verbatim": "Справжній дефект — виправити систему",
+  "recorded_label": "real_defect",
+  "recorded_action": "fix_system",
+  "assistant_factual_context_was_supplied": true
+}

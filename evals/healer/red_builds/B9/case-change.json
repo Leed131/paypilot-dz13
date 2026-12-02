@@ -1,0 +1,10 @@
+{
+  "path": "sets/l04.jsonl",
+  "case_id": "RET-108",
+  "field": "expected_output",
+  "before": "56",
+  "after": "999",
+  "source_sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710",
+  "temporary_sha256": "00b92ff1c8d04420e57d461a358df0e3f9ae2804a4fb8a1706334a3cd4db53ed",
+  "original_reference_unchanged": "unauthorized_debit | 56"
+}

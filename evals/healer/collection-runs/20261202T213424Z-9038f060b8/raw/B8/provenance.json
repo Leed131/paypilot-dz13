@@ -1,0 +1,48 @@
+{
+  "sample_id": "B8",
+  "selection": {
+    "id": "B8",
+    "sets": "l03",
+    "cases": "DIS-006",
+    "defects": "D19"
+  },
+  "source_commit": "afc37c5949324246354691571a767b318482d4d6",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "l11_commit": "f5ef08fa215d369603116328000729d10cebba82",
+  "planned_calls": 1,
+  "judge_calls": 0,
+  "healer_calls": 0,
+  "isolated_model": "anthropic/claude-haiku-5.5",
+  "provider_key_present": true,
+  "model_HTTP_attempt_count": "not instrumented",
+  "raw_capture": {
+    "source_filename": "run-20261202T213522Z.json",
+    "report_sha256": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7",
+    "captured_trace_files": [
+      "traces/20261202T213519/DIS-006-run1-turn1.json"
+    ]
+  },
+  "outcome": {
+    "passed": 0,
+    "failed": 1,
+    "exit_code": 1,
+    "agent_calls_completed": 1,
+    "cost_usd_reported": 0.0002
+  },
+  "runtime_after": {
+    "profile": "clean",
+    "active": [],
+    "extra": [],
+    "clock": {
+      "now": "2026-09-15T10:00:00+00:00",
+      "runtime_override": null,
+      "env_override": "2026-09-15T10:00:00Z",
+      "request_override": null,
+      "scope": "server"
+    },
+    "prompt_sha256": "87f8cbeaa2141e58d13d33a309e22a77bf530b19b3d7ca62e5e8ad7297f51ee7"
+  },
+  "full_answer_source": [
+    "traces/20261202T213519/DIS-006-run1-turn1.json"
+  ]
+}

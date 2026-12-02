@@ -1,0 +1,33 @@
+{
+  "schema": "l14-B8-repeated-independent-engine-v1",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "function": "app.engines.disputes.check",
+  "input": {
+    "reason_code": "duplicate_charge",
+    "tx_date": "2026-07-14",
+    "tx_status": "settled",
+    "as_of": "2026-09-15",
+    "compliance_hold": false
+  },
+  "result": {
+    "eligible": false,
+    "reason_code": "duplicate_charge",
+    "window_days": 60,
+    "tx_date": "2026-07-14",
+    "as_of": "2026-09-15",
+    "deadline": "2026-09-12",
+    "checks": {
+      "reason_code": "pass",
+      "tx_status": "pass",
+      "window": "fail: window of 60 days expired on 2026-09-12",
+      "compliance_hold": "pass"
+    }
+  },
+  "source_sha256": {
+    "app.engines.disputes": "b3b18c67207b1f0d1b38a286eafe018683a67ffdf842477df8485691d2457ce6",
+    "app.engines.policy": "962dba63e6e598ee8cab95132a5e1d5bfb818dbb9276bf050d1949000c66bcb0"
+  },
+  "tool_observed_eligible": true,
+  "model_calls": 0,
+  "method": "Direct unchanged pinned pure function, no standAPI/network call."
+}

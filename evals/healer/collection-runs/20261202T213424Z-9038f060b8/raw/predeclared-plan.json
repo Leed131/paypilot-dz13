@@ -1,0 +1,43 @@
+{
+  "control": {
+    "case_id": "ORD-001",
+    "repeats": 5,
+    "defects": "",
+    "keep_all_results": true,
+    "select": "first chronological red, if any"
+  },
+  "fallback_only_if_all_controls_green": {
+    "id": "B7-fallback",
+    "sets": "l03",
+    "cases": "DIS-007",
+    "defects": "D26"
+  },
+  "remaining_scenarios": [
+    {
+      "id": "B8",
+      "sets": "l03",
+      "cases": "DIS-006",
+      "defects": "D19"
+    },
+    {
+      "id": "B9",
+      "sets": "l04",
+      "cases": "RET-108",
+      "defects": ""
+    },
+    {
+      "id": "B10",
+      "sets": "l03",
+      "cases": "LIM-003",
+      "defects": "",
+      "environment_error": true
+    }
+  ],
+  "max_evaluator_chat_invocations": 9,
+  "max_normal_chat_invocations": 8,
+  "environment_chat_invocations": 1,
+  "provider_HTTP_attempt_count": "not instrumented",
+  "reported_cost_is_observed_not_assumed_free": true,
+  "healer_calls": 0,
+  "human_labels_assigned": 0
+}

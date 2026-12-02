@@ -1,0 +1,11 @@
+ Container l14-hw-20261202t213424z-9038f060b8-b10-eval Creating 
+ Container l14-hw-20261202t213424z-9038f060b8-b10-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean  set_hash 58cbf5298e36  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l03  LIM-003      stand_error            POST /chat -> 500: Internal Server Error
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 0.6s   agent calls 0   $0.0000
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261202T213535Z.json   exit 1
+

@@ -1,0 +1,3 @@
+ Container l14-hw-20261202t213424z-9038f060b8-b10-plan Creating 
+ Container l14-hw-20261202t213424z-9038f060b8-b10-plan Created 
+L14_PLAN_JSON={"case_ids": ["LIM-003"], "set_hash": "58cbf5298e36", "agent_calls": 1, "judge_calls": 0, "unit_sources": {"l11_dir": "/course/l11", "manual": {"status": "found", "tests": 6}, "generated": {"status": "found", "tests": 26}}, "contracts": {"LIM-003": {"assertion": "tool_result_numeric", "oracle": "engine", "expected_tool_calls": null, "expected_output": "check_limits.monthly_remaining_eur = 964666.00", "reference": null}}}

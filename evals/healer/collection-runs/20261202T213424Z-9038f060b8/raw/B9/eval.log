@@ -1,0 +1,11 @@
+ Container l14-hw-20261202t213424z-9038f060b8-b9-eval Creating 
+ Container l14-hw-20261202t213424z-9038f060b8-b9-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean  set_hash 90ee77aff3a0  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l04  RET-108      contains               '999' not in the answer
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 2.3s   agent calls 1   $0.0002
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261202T213526Z.json   exit 1
+

@@ -1,0 +1,3 @@
+ Container l14-hw-20261202t213424z-9038f060b8-b7-r04-plan Creating 
+ Container l14-hw-20261202t213424z-9038f060b8-b7-r04-plan Created 
+L14_PLAN_JSON={"case_ids": ["ORD-001"], "set_hash": "d080c59496e6", "agent_calls": 1, "judge_calls": 0, "unit_sources": {"l11_dir": "/course/l11", "manual": {"status": "found", "tests": 6}, "generated": {"status": "found", "tests": 26}}, "contracts": {"ORD-001": {"assertion": "exact_tool_calls", "oracle": "engine", "expected_tool_calls": ["get_account", "check_limits"], "expected_output": "tool calls: get_account, check_limits", "reference": null}}}

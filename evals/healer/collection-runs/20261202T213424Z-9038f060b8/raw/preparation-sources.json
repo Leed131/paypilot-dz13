@@ -1,0 +1,10 @@
+{
+  "schema": "l14-homework-one-file-preparation-v1",
+  "wrapper_sha256": "327b3a3b84eea5459d4904c4c8da5b2a938fde53585f9250dd3ba1ff74fa5c8f",
+  "collector_sha256": "40210a34655ebf1bdfa0451cccb9bb8bf499fc05570f7172e691d096c1735820",
+  "secret_setup_sha256": "97649860244ee665246550798ed53d60868ae057185eff8470bc0f59114f27d2",
+  "target_repository": "Leed131/paypilot-dz13",
+  "CI_secret_setup_requested": false,
+  "healer_calls": 0,
+  "human_labels_written": 0
+}

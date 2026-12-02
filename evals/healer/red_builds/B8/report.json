@@ -1,0 +1,54 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "d0ce96bbdb45",
+  "profile": "clean+D19",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 3.1,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-006"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-02T21:35:22+00:00",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0002
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 26,
+      "failed": 0,
+      "summary": "26 passed in 0.04s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "DIS-006",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "tool_result_flag",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "check_dispute_eligibility.eligible = True, expected False",
+      "checks": [],
+      "answer": "Transaction TX-0402 is eligible for a dispute under the **duplicate charge** reason code.\n\n- **Transaction date:** 14 July 2026\n- **Dispute window:** 90 days\n- **Filing deadline:** 12 October 2026 (as of 15 September 2026)\n- **Checks:** reason code, transaction status, window, and account status all"
+    }
+  ]
+}

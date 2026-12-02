@@ -1,0 +1,11 @@
+ Container l14-hw-20261202t213424z-9038f060b8-b8-eval Creating 
+ Container l14-hw-20261202t213424z-9038f060b8-b8-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean+D19  set_hash d0ce96bbdb45  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l03  DIS-006      tool_result_flag       check_dispute_eligibility.eligible = True, expected False
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 3.1s   agent calls 1   $0.0002
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.04s
+record -> reports/run-20261202T213522Z.json   exit 1
+

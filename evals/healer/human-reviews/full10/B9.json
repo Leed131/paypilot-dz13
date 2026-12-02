@@ -1,0 +1,9 @@
+{
+  "build_id": "B9",
+  "labeled_on": "2026-12-02",
+  "source": "participant reply in this conversation",
+  "participant_answer_verbatim": "Застарілий тест — виправити кейс",
+  "recorded_label": "stale_case",
+  "recorded_action": "fix_case",
+  "assistant_factual_context_was_supplied": true
+}

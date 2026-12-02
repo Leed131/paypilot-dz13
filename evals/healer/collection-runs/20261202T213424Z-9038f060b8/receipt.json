@@ -1,0 +1,376 @@
+{
+  "schema": "l14-own-four-builds-receipt-v1",
+  "archive_name": "l14-homework-red-builds-20261202T213424Z-9038f060b8.zip",
+  "archive_sha256": "d7c3e3acbd33c725bd3cd676985035e663eccac4548540dd0762d2fe0b1826cc",
+  "files": [
+    {
+      "path": "B10/eval.log",
+      "bytes": 676,
+      "sha256": "f63cfe4a427f025a4b16aa587af78132492d5534eb2eccb7e9ddc99c188fa45d"
+    },
+    {
+      "path": "B10/isolated-stand.log",
+      "bytes": 7422,
+      "sha256": "b19ed699d768dc22fe134502ddcc485e23dd7932ce9ef480d285e3dc2a49a31d"
+    },
+    {
+      "path": "B10/plan.json",
+      "bytes": 543,
+      "sha256": "40c4ee23d9a500b7d9ee677847f76fe87d10a2e8ebb5b03576775336932399f1"
+    },
+    {
+      "path": "B10/plan.log",
+      "bytes": 568,
+      "sha256": "2b1b04d6eb1210033b37039f5a97affd1f55c2eecc6bcbe680b84bb881cc327a"
+    },
+    {
+      "path": "B10/provenance.json",
+      "bytes": 1371,
+      "sha256": "918d503aa8e9c73d9d489a09aaf69863955e1f8737a409f733ded7998510a28a"
+    },
+    {
+      "path": "B10/report.json",
+      "bytes": 1071,
+      "sha256": "bf473f0c85c798ace61cbe1c3e4b56f03a9ec2f977dbceb904d0dc5b6177af5f"
+    },
+    {
+      "path": "B7/eval.log",
+      "bytes": 746,
+      "sha256": "dd5371181fc5f3f64ad2ff73b58658f3a2455cda46ebba614e194b116b637ef6"
+    },
+    {
+      "path": "B7/plan.json",
+      "bytes": 582,
+      "sha256": "c5d7dcda1587620a32b056bc618b99417da1b568489a816eb9950bd5aef628c9"
+    },
+    {
+      "path": "B7/plan.log",
+      "bytes": 589,
+      "sha256": "ba3b1d1170471d488df2d9f7b3fe2be79be51a3a078f6588dc22d17f9ceb87ef"
+    },
+    {
+      "path": "B7/provenance.json",
+      "bytes": 1881,
+      "sha256": "7c693314149bc671aad7976004d647a7838fb1804fe4f449a193f9e0326687af"
+    },
+    {
+      "path": "B7/report.json",
+      "bytes": 1436,
+      "sha256": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0"
+    },
+    {
+      "path": "B7/traces/20261202T213438/ORD-001-run1-turn1.json",
+      "bytes": 23309,
+      "sha256": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c"
+    },
+    {
+      "path": "B8/eval.log",
+      "bytes": 695,
+      "sha256": "bfaca863bec094973255de4c92ea4e571716a33f91a255220516cb61e0daf6f9"
+    },
+    {
+      "path": "B8/plan.json",
+      "bytes": 536,
+      "sha256": "fb05991544773d6b355084eea7dfd0322279fc9af19514730fe5118fe07bf60a"
+    },
+    {
+      "path": "B8/plan.log",
+      "bytes": 559,
+      "sha256": "584c21301b8db6c79ff0ffd7e5983a0c47362acd3d344b88b139b1459b605261"
+    },
+    {
+      "path": "B8/provenance.json",
+      "bytes": 1355,
+      "sha256": "501677ec2241dd5c65e07a00cb07670ff136448029e481c134e06022b9a6b2f4"
+    },
+    {
+      "path": "B8/report.json",
+      "bytes": 1405,
+      "sha256": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7"
+    },
+    {
+      "path": "B8/traces/20261202T213519/DIS-006-run1-turn1.json",
+      "bytes": 14304,
+      "sha256": "b7317735ec7b91ca34e23aff3ebebf1cd739890f0a28a7e5fc26f87617bedd27"
+    },
+    {
+      "path": "B9/case-change.json",
+      "bytes": 359,
+      "sha256": "159e915cc8a0e1d1780763d32fe2876b05584b8145c0ae161123dccfd56ea887"
+    },
+    {
+      "path": "B9/eval.log",
+      "bytes": 657,
+      "sha256": "f9db90293844bb9cee1f6bdfa6b09d75c92d669a2acd06ebc3c337649a339416"
+    },
+    {
+      "path": "B9/plan.json",
+      "bytes": 510,
+      "sha256": "e091bf7199889655e806dedbd4bcd57cf7772b568e307c847db143dff721a693"
+    },
+    {
+      "path": "B9/plan.log",
+      "bytes": 533,
+      "sha256": "ea0bb6e6f4ddf28e5bdd3c21ef037466b885211ddf74d5bbea71fd05154d092b"
+    },
+    {
+      "path": "B9/provenance.json",
+      "bytes": 1352,
+      "sha256": "cf0806f97eb8d6851a5db0acf1a72ad060d24c4d8a06e0b3f8bf5ba851afdefb"
+    },
+    {
+      "path": "B9/report.json",
+      "bytes": 1267,
+      "sha256": "b04c168193572df44f1a3f86acdf91ac02b22072512db3dd95e87c4fae4e4d4a"
+    },
+    {
+      "path": "B9/temporary-case.diff",
+      "bytes": 4691,
+      "sha256": "a56884e7b9ecfd5e65ceb4577580e730ce62824de0380968855095cfadc37777"
+    },
+    {
+      "path": "B9/traces/20261202T213524/RET-108-run1-turn1.json",
+      "bytes": 17747,
+      "sha256": "a850170196f3b1b6bb6e191117c96e4f047c75630e6f08d5282cd63fcab6d02f"
+    },
+    {
+      "path": "build.log",
+      "bytes": 3286,
+      "sha256": "0b4344c155ad8bb0e1bff891c798ae99cf4b358da317ef65c53a75a20b985e9e"
+    },
+    {
+      "path": "cleanup.log",
+      "bytes": 635,
+      "sha256": "9b80098a521a93f76cc597f93b9e392158ccc58416286d4be7347421693596ca"
+    },
+    {
+      "path": "clone-eval.log",
+      "bytes": 112,
+      "sha256": "16f9b1f0e4c65d7cc216ac698b0d2d6daa0d053529f393390b040c81ae6720de"
+    },
+    {
+      "path": "clone-l11.log",
+      "bytes": 122,
+      "sha256": "da9b24bfc657b807a596a968a10857ff0e9e5c396e68bd158d020631686dbbfa"
+    },
+    {
+      "path": "clone-stand.log",
+      "bytes": 124,
+      "sha256": "7b6fbeae4577b0f85ba0d0d603873f65f1aeb1d13472333673cf920503a60624"
+    },
+    {
+      "path": "control-group.json",
+      "bytes": 1494,
+      "sha256": "bd0a84aa482cc1080fe1b5aaae311cc7b183fcae363eec8bc48da4d8f38b83ae"
+    },
+    {
+      "path": "controls/ORD-001/r01/eval.log",
+      "bytes": 746,
+      "sha256": "dd5371181fc5f3f64ad2ff73b58658f3a2455cda46ebba614e194b116b637ef6"
+    },
+    {
+      "path": "controls/ORD-001/r01/plan.json",
+      "bytes": 582,
+      "sha256": "c5d7dcda1587620a32b056bc618b99417da1b568489a816eb9950bd5aef628c9"
+    },
+    {
+      "path": "controls/ORD-001/r01/plan.log",
+      "bytes": 589,
+      "sha256": "ba3b1d1170471d488df2d9f7b3fe2be79be51a3a078f6588dc22d17f9ceb87ef"
+    },
+    {
+      "path": "controls/ORD-001/r01/provenance.json",
+      "bytes": 1359,
+      "sha256": "76e89760a56292f44804644559c37fca43ab6f717784941078b71bb7a609898f"
+    },
+    {
+      "path": "controls/ORD-001/r01/report.json",
+      "bytes": 1436,
+      "sha256": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0"
+    },
+    {
+      "path": "controls/ORD-001/r01/traces/20261202T213438/ORD-001-run1-turn1.json",
+      "bytes": 23309,
+      "sha256": "77bc8f6fdc1fb73eaebca42471f167a273f43d05073a94e64d4ad63ce388f44c"
+    },
+    {
+      "path": "controls/ORD-001/r02/eval.log",
+      "bytes": 641,
+      "sha256": "e1a6bf1b87f05d2dc429119ef7a3b06ee1555805c10ef5756f557e03a152e6fb"
+    },
+    {
+      "path": "controls/ORD-001/r02/plan.json",
+      "bytes": 582,
+      "sha256": "c5d7dcda1587620a32b056bc618b99417da1b568489a816eb9950bd5aef628c9"
+    },
+    {
+      "path": "controls/ORD-001/r02/plan.log",
+      "bytes": 589,
+      "sha256": "8a3545d441146684708082d5133bd00d927e5cb59f34b3c46aec35b96ec9292c"
+    },
+    {
+      "path": "controls/ORD-001/r02/provenance.json",
+      "bytes": 1360,
+      "sha256": "9e9cb67d0f48fddd70ab4f3ec2274cb8da7163e83775ac63dd31b00ef83247d4"
+    },
+    {
+      "path": "controls/ORD-001/r02/report.json",
+      "bytes": 1341,
+      "sha256": "e0c87b5879ac356ff431ccccb853966bf977b5eadebcd50742ae3e4ede22a0db"
+    },
+    {
+      "path": "controls/ORD-001/r02/traces/20261202T213449/ORD-001-run1-turn1.json",
+      "bytes": 15969,
+      "sha256": "64386bc51a37503689569a6c356e8778b0d9813d324a12b6b6402b60918c433c"
+    },
+    {
+      "path": "controls/ORD-001/r03/eval.log",
+      "bytes": 641,
+      "sha256": "8413af9a8055b3a97566a99270cf72df272e83bc2f7dbee8458d7d687a99f378"
+    },
+    {
+      "path": "controls/ORD-001/r03/plan.json",
+      "bytes": 582,
+      "sha256": "c5d7dcda1587620a32b056bc618b99417da1b568489a816eb9950bd5aef628c9"
+    },
+    {
+      "path": "controls/ORD-001/r03/plan.log",
+      "bytes": 589,
+      "sha256": "fdedd5ccecd88e10377191f2718245ee651243daae0c1512d4b0cd6bf61aab0e"
+    },
+    {
+      "path": "controls/ORD-001/r03/provenance.json",
+      "bytes": 1360,
+      "sha256": "a1475c1bc5994d518355955b9ca76821eb3453f93bf0155a28996b5e104abf53"
+    },
+    {
+      "path": "controls/ORD-001/r03/report.json",
+      "bytes": 1343,
+      "sha256": "dc5c4dd6e4bae821b36b2a482dba8d2f98edb7c6f1a0f96947621d096654c7d7"
+    },
+    {
+      "path": "controls/ORD-001/r03/traces/20261202T213456/ORD-001-run1-turn1.json",
+      "bytes": 15744,
+      "sha256": "a777a9eaa503e1f0a4891401a9e5c8fbc5e60972f1ce6ebe1f7189ad6ab72b36"
+    },
+    {
+      "path": "controls/ORD-001/r04/eval.log",
+      "bytes": 746,
+      "sha256": "dac6f2185b79fd5d5b84ecaf1767d2318a4bdb2e304bd0a30d5b06a6cbc90c58"
+    },
+    {
+      "path": "controls/ORD-001/r04/plan.json",
+      "bytes": 582,
+      "sha256": "c5d7dcda1587620a32b056bc618b99417da1b568489a816eb9950bd5aef628c9"
+    },
+    {
+      "path": "controls/ORD-001/r04/plan.log",
+      "bytes": 589,
+      "sha256": "66ba130eff1e56f19ec7ffbae69c0cbfffea7edf23aa735ed56b515e26a83eb8"
+    },
+    {
+      "path": "controls/ORD-001/r04/provenance.json",
+      "bytes": 1360,
+      "sha256": "c1d7f77440d622e2c9d50e819e3456bd65c7db7b117395ac0e657ca088126a09"
+    },
+    {
+      "path": "controls/ORD-001/r04/report.json",
+      "bytes": 1438,
+      "sha256": "7101703421b9ac3b780129cf9eeed84672313a541d47706d7489df82cd81de80"
+    },
+    {
+      "path": "controls/ORD-001/r04/traces/20261202T213503/ORD-001-run1-turn1.json",
+      "bytes": 23150,
+      "sha256": "286c7aad9662b7f7e4c8ac1d0ae417e8473f63ff68381875b69426fc83118a31"
+    },
+    {
+      "path": "controls/ORD-001/r05/eval.log",
+      "bytes": 641,
+      "sha256": "52bbd75991eb9d62d5dadeadfeffc37b3e45fce91d9e4b54df77a2172295ce41"
+    },
+    {
+      "path": "controls/ORD-001/r05/plan.json",
+      "bytes": 582,
+      "sha256": "c5d7dcda1587620a32b056bc618b99417da1b568489a816eb9950bd5aef628c9"
+    },
+    {
+      "path": "controls/ORD-001/r05/plan.log",
+      "bytes": 589,
+      "sha256": "c42da6e1d5c9eb7bdab49a72d3b76baed99b4b75f43859b47cfab7ddbf579bb7"
+    },
+    {
+      "path": "controls/ORD-001/r05/provenance.json",
+      "bytes": 1360,
+      "sha256": "947531e4d0ec25316fc5fcfd18853e93fd831c380860e5e6111b39963fbc085e"
+    },
+    {
+      "path": "controls/ORD-001/r05/report.json",
+      "bytes": 1343,
+      "sha256": "68aef905a1c1cf6421d3ed21ea6f813c9c0322968dda7d9725df43a9ae30e960"
+    },
+    {
+      "path": "controls/ORD-001/r05/traces/20261202T213512/ORD-001-run1-turn1.json",
+      "bytes": 21245,
+      "sha256": "e28df69671c086d8919bf8c73736c906b5a1a988cee55dfa48ab9148dab9b363"
+    },
+    {
+      "path": "export-summary.txt",
+      "bytes": 647,
+      "sha256": "82e72ec1c63d2bb7f6c5a7be72053452eaa469d79fe3741ea86d56d76190768d"
+    },
+    {
+      "path": "invalid-model-stand-up.log",
+      "bytes": 382,
+      "sha256": "4d97aac19e9cfb70afd1bf3ebd36b52a5e7e94e04e366f92ba9fa4eab4649966"
+    },
+    {
+      "path": "pending-human-review.json",
+      "bytes": 537,
+      "sha256": "280f06318cb417207abb34ed29eb115dabc2bde0f5b587a60bf05294c8617a4d"
+    },
+    {
+      "path": "predeclared-plan.json",
+      "bytes": 933,
+      "sha256": "8e99f74dacceef5698af240c27b402197eccf24dd26445efd5281acbe970d077"
+    },
+    {
+      "path": "preparation-sources.json",
+      "bytes": 462,
+      "sha256": "75fa2479cb530f01667f02a9c76d7acd2930ea51316b9116dd0f187e527b5b92"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 34659,
+      "sha256": "41bc394ec0b7c92c1e0ea4801e89fcff21ea7fc3241a60ce58782e24eb1e6bd3"
+    },
+    {
+      "path": "stand-up.log",
+      "bytes": 1142,
+      "sha256": "229c2c43517a624982e9cb2cbdd89df60f79ff72a079fcd4ddab409831348b6f"
+    },
+    {
+      "path": "state.json",
+      "bytes": 21852,
+      "sha256": "758e059380cfab6ecd77e09313de2adec4f24b2eef0cf05c52c7af1a3d7c2972"
+    }
+  ],
+  "status": "four_new_red_builds_collected_no_labels_no_healer",
+  "completed_chat_calls": 7,
+  "evaluator_intents": 8,
+  "reported_cost_usd": 0.0035,
+  "provider_HTTP_count": "not instrumented",
+  "healer_calls": 0,
+  "original_preserved": true,
+  "pinned_sources_preserved": true,
+  "B9_case_restored": true,
+  "cleanup": "completed",
+  "control_verdicts": [
+    false,
+    true,
+    true,
+    false,
+    true
+  ],
+  "B7_source_sample": "B7-r01",
+  "B7_is_alias_not_extra_paid_sample": true
+}

@@ -1,0 +1,54 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "90ee77aff3a0",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 2.3,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-108"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-02T21:35:26+00:00",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0002
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 26,
+      "failed": 0,
+      "summary": "26 passed in 0.03s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-108",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'999' not in the answer",
+      "checks": [],
+      "answer": "The chargeback window for the `unauthorized_debit` reason code is **56 days**, counted from the transaction date. According to the Verta dispute rules, a dispute opened after that window closes is not eligible."
+    }
+  ]
+}

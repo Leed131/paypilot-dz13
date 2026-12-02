@@ -1,0 +1,12 @@
+ Container l14-hw-20261202t213424z-9038f060b8-b7-r01-eval Creating 
+ Container l14-hw-20261202t213424z-9038f060b8-b7-r01-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean  set_hash d080c59496e6  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l03  ORD-001      exact_tool_calls       
+        expected ['get_account', 'check_limits'], called ['get_account', 'check_limits', 'get_account']
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 8.2s   agent calls 1   $0.0010
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.04s
+record -> reports/run-20261202T213447Z.json   exit 1
+

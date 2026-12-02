@@ -1,0 +1,10 @@
+{
+  "build_id": "B7",
+  "labeled_on": "2026-12-02",
+  "source": "participant reply in this conversation",
+  "participant_answer_verbatim": "Выбирай 1 — Нестабільний результат, перенести з daily до release.\nПочему:\n- Входные данные одинаковые, а результат разный. Код, кейс, промпт и профиль те же, а 2 запуска из 5 красные. Это и есть признак нестабильности.\n- Не справжній дефект. В 3 из 5 запусков агент сразу всё делает правильно, значит код не сломан постоянно.\n- Не застарілий тест. Зелёные запуски показывают, что ожидание кейса верное.\n- Не проблема середовища. Стенд работал, а агент в красных запусках даже сам восстановился.\nШаблон ДЗ это подтверждает: среди новых билдов B7…B10 первым идёт как раз flaky.\nЧто можно добавить в доказательство: причина нестабильности конкретная. Иногда агент передаёт CUS-0010 как ID счёта, получает «рахунок не знайдено» и только потом вызывает get_account. Перенос в release не означает «перезапускать до зелёного». Там кейс прогоняется несколько раз, и решение принимают по доле успешных запусков.",
+  "recorded_label": "flaky",
+  "recorded_action": "move_layer",
+  "assistant_factual_context_was_supplied": true,
+  "assistant_note_not_participant_authorship": "An intermittent wrong tool argument can be a real product problem. The flaky label describes unstable reproduction; three green runs do not establish absence of a defect. The participant's original rationale above is preserved without silently correcting it."
+}
