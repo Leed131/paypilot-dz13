@@ -1,0 +1,21 @@
+{
+  "schema": "l14-ascii-delivery-fix-v1",
+  "problem_observed": "Participant Mac Python rejected downloaded UTF-8 helper before execution with Non-UTF-8 code error on line21.",
+  "original_source_utf8_valid": true,
+  "original_source_sha256": "2001d232ef5ae528bf17b575a5484244d1c3ada23d8f2f3895d4f5030e81c672",
+  "ascii_source_sha256": "327b3a3b84eea5459d4904c4c8da5b2a938fde53585f9250dd3ba1ff74fa5c8f",
+  "ascii_bytes": 78865,
+  "ascii_only": true,
+  "embedded_sources_and_hash_constants_unchanged": true,
+  "behavior_ast_unchanged": true,
+  "python39_compatible": true,
+  "targeted_tests": {
+    "tests_run": 9,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 0.073
+  },
+  "independent_review": "No material issues; exact embedded values, function ASTs and sha checks match original.",
+  "new_model_calls": 0,
+  "delivery": "Pinned rawGitHub download to local file; verify SHA before Python, no editor/chooser."
+}
