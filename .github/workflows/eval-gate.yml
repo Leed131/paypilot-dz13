@@ -92,12 +92,18 @@ jobs:
         run: python ci/record_guard.py before
       - name: Run the full daily contour
         id: gate
-        run: docker compose run --rm -T eval
+        run: docker compose run --rm -T -e TRACES=1 eval
       - name: Preserve and validate this invocation's fresh report
         if: always()
         run: python ci/record_guard.py after
-      - name: Upload the actual daily report even after a red gate
+      - name: Preserve complete traces after a bounded credential scan
+        id: trace_guard
         if: always()
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python ci/preserve_eval_traces.py
+      - name: Upload the actual daily report even after a red gate
+        if: always() && steps.trace_guard.outcome == 'success'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: eval-report
@@ -155,7 +161,7 @@ jobs:
     outputs:
       comment_sha256: ${{ steps.comment_identity.outputs.sha256 }}
     env:
-      L14_TRUSTED_COMMIT: "09110b393cfc931018ed03b40110b9450984b333"
+      L14_TRUSTED_COMMIT: "e1783e997f7712d44f02bf30b560907a8381be41"
       L14_LABELS_COMMIT: "dbdc4b1baada928087b8dc7c6438e3bca99c7d16"
     steps:
       - name: Checkout reviewed code, never candidate executable code
@@ -249,7 +255,7 @@ jobs:
           import re
           import urllib.request
 
-          REPO = "Leed131/paypilot-dz12"
+          REPO = "Leed131/paypilot-dz13"
           API = "https://api.github.com/repos/" + REPO
 
           def require(ok, message):

@@ -1,0 +1,16 @@
+{
+  "schema": "l14-new-repository-workflow-preflight-v1",
+  "target_repository": "Leed131/paypilot-dz13",
+  "trusted_code_commit": "e1783e997f7712d44f02bf30b560907a8381be41",
+  "workflow_sha256": "fe7a42818fe4cd235fe60fa1b21f60a38eed666d60b3e02cd96c48f76ff86146",
+  "full_daily_selection_unchanged": true,
+  "daily_exit_code_is_gate": true,
+  "trace_capture": true,
+  "raw_report_not_rewritten": true,
+  "unsafe_artifact_upload_blocked": true,
+  "ordinary_red_gate_still_uploads_after_successful_scan": true,
+  "compute_contents_read_only": true,
+  "publisher_separate_PR_write_only": true,
+  "release_not_on_PR": true,
+  "live_model_calls": 0
+}
