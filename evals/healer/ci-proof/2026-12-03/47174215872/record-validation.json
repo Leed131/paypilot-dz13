@@ -1,0 +1,13 @@
+{
+  "status": "complete_report_verified",
+  "evaluator_exit_code": 1,
+  "gate_passed": false,
+  "version_fields": {
+    "prompt_version": "base.v1",
+    "set_hash": "bef6e937ed2d",
+    "profile": "clean+D19",
+    "judge_model": "not-used",
+    "rubric_version": "rubric.v1",
+    "elapsed": 134.8
+  }
+}

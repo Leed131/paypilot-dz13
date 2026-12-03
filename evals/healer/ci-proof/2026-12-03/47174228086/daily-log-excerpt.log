@@ -1,0 +1,6 @@
+2026-12-03T18:29:09.4649410Z 119 passed, 12 subtests passed in 3.43s
+2026-12-03T18:31:38.6797085Z pass  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 964666.0
+2026-12-03T18:31:41.4873784Z pass  l03  DIS-006      tool_result_flag       check_dispute_eligibility.eligible = False
+2026-12-03T18:31:47.2647946Z 37/37 passed, 0 failed   elapsed 140.9s   agent calls 37   $0.0161
+2026-12-03T18:31:47.2648458Z unit-тести manual: 6 passed in 0.01s
+2026-12-03T18:31:47.2648695Z unit-тести generated: 26 passed in 0.03s

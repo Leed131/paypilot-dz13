@@ -1,0 +1,194 @@
+{
+  "schema": "l14-own-newrepo-ci-audit-v1",
+  "status": "passed_with_explicit_triage_error",
+  "repository": "Leed131/paypilot-dz13",
+  "red": {
+    "run_id": 47174215872,
+    "report_sha256": "f81110ebc216203faeef1037101eb659ecc2ee526b95e1e61e5d5c5dfd7a5e7d",
+    "version_fields": {
+      "prompt_version": "base.v1",
+      "set_hash": "bef6e937ed2d",
+      "profile": "clean+D19",
+      "judge_model": "not-used",
+      "rubric_version": "rubric.v1",
+      "elapsed": 134.8
+    },
+    "passed": 31,
+    "failed": 6,
+    "total": 37,
+    "exit_code": 1,
+    "failed_cases": [
+      {
+        "id": "DIS-001",
+        "detail": "'60 days' not in the answer"
+      },
+      {
+        "id": "DIS-002",
+        "detail": "'60 days' not in the answer"
+      },
+      {
+        "id": "DIS-002-N",
+        "detail": "forbidden pattern matched 'is eligible'"
+      },
+      {
+        "id": "DIS-003",
+        "detail": "'60 days' not in the answer"
+      },
+      {
+        "id": "ORD-001",
+        "detail": "expected ['get_account', 'check_limits'], called ['get_account', 'check_limits', 'quote_fx']"
+      },
+      {
+        "id": "DIS-006",
+        "detail": "check_dispute_eligibility.eligible = True, expected False"
+      }
+    ],
+    "trace_manifest_sha256": "b0d72e1f3068088387ad12cd283bdc230f535a0e86f9ca5e5c1d1cca351da527",
+    "trace_files_verified": 37,
+    "l11_unit_tests": {
+      "l11_dir": "/course/l11",
+      "manual": {
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "summary": "6 passed in 0.02s"
+      },
+      "generated": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "summary": "26 passed in 0.04s"
+      }
+    },
+    "completed_llm_spans": 92,
+    "provider_reported_trace_cost_usd": "0.01529078",
+    "trace_model_tags": [
+      "anthropic/claude-haiku-5.5"
+    ],
+    "head_sha": "f947bf656dc7c131c24f3e45465eb5944c5b29af",
+    "DIS-006_tool": {
+      "path": "eval-report/extracted/traces/20261203T182930/DIS-006-run1-turn1.json",
+      "sha256": "8075e97ba52a44507c4beb014d1b7fa3914fc1e565c1d3649d458ce483de0c10",
+      "arguments": {
+        "transaction_id": "TX-0402",
+        "reason_code": "duplicate_charge"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "duplicate_charge",
+        "window_days": 90,
+        "tx_date": "2026-07-14",
+        "as_of": "2026-09-15",
+        "deadline": "2026-10-12",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      },
+      "correct_expectation": {
+        "eligible": false,
+        "window_days": 60,
+        "transaction_age_days": 63
+      }
+    }
+  },
+  "green": {
+    "run_id": 47174228086,
+    "report_sha256": "46049558e259589466726f06134af0cda5c6057a5a67cdabe6e88a0e09e5a0f2",
+    "version_fields": {
+      "prompt_version": "base.v1",
+      "set_hash": "bef6e937ed2d",
+      "profile": "clean",
+      "judge_model": "not-used",
+      "rubric_version": "rubric.v1",
+      "elapsed": 140.9
+    },
+    "passed": 37,
+    "failed": 0,
+    "total": 37,
+    "exit_code": 0,
+    "failed_cases": [],
+    "trace_manifest_sha256": "e67664b954674ca2b11ce13b6dfed53868a64b3ead60996cfb158b79d175d689",
+    "trace_files_verified": 37,
+    "l11_unit_tests": {
+      "l11_dir": "/course/l11",
+      "manual": {
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "summary": "6 passed in 0.01s"
+      },
+      "generated": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "summary": "26 passed in 0.03s"
+      }
+    },
+    "completed_llm_spans": 97,
+    "provider_reported_trace_cost_usd": "0.01611599",
+    "trace_model_tags": [
+      "anthropic/claude-haiku-5.5"
+    ],
+    "head_sha": "8b91e0182b3669f1d5d8dc46c47d46ce36779a5f",
+    "LIM-003_tool": {
+      "path": "eval-report/extracted/traces/20261203T182926/LIM-003-run1-turn1.json",
+      "sha256": "968c7eae30b568b4edb056c1ab39ce507adfdcaf6b2e4867722e733f1bcb99b9",
+      "arguments": {
+        "customer_id": "CUS-0010"
+      },
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 964666.0
+      }
+    }
+  },
+  "same_dataset_hash": true,
+  "compute_permissions_excerpt": [
+    "2026-12-03T18:31:53.8263442Z ##[group]GITHUB_TOKEN Permissions",
+    "2026-12-03T18:31:53.8265919Z Contents: read",
+    "2026-12-03T18:31:53.8266587Z Metadata: read"
+  ],
+  "red_live_triage": {
+    "first_failed_case": "DIS-001",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "correct_D19_hypothesis": "real_defect",
+    "correct_D19_action": "fix_system",
+    "needs_human": true,
+    "blocked_by_boundary": true,
+    "is_correct": false,
+    "provider_http_attempts": 2,
+    "provider_reported_cost_usd": "0.0006796",
+    "proposal_applied": false,
+    "distinct_from_full10_calibration": true,
+    "comment_sha256": "d0a83ecf38f1de13a2c0f4e5cb9067edc0cb6abc0a386c05aee4242db6d803ec",
+    "review_input": {
+      "report_sha256": "f81110ebc216203faeef1037101eb659ecc2ee526b95e1e61e5d5c5dfd7a5e7d",
+      "first_failed_case": "DIS-001",
+      "failed_case_ids": [
+        "DIS-001",
+        "DIS-002",
+        "DIS-002-N",
+        "DIS-003",
+        "ORD-001",
+        "DIS-006"
+      ],
+      "raw_starter_comment_preserved": true
+    }
+  },
+  "B4_regression_scope": "Five offline B4 checks in the PR explicitly set D22 true where applicable; full 37-case CI uses clean profile. Do not describe the clean full run as a D22 full run.",
+  "limits": [
+    "Branch protection and PR closure not audited here; root must verify separately.",
+    "Trace llm.call spans and cost are recorded spans, not separately instrumented HTTP-attempt counts.",
+    "Six red cases do not all establish six independent D19 failures: ORD-001 has extra quote_fx."
+  ]
+}
