@@ -69,8 +69,6 @@ def check_limits(customer_id: str) -> dict:
                  "amount_eur": policy.to_eur(t["amount"], t["currency"])}
                 for t in txs]
     st = limits_engine.status(cust["tier"], clock.today(), outgoing).as_dict()
-    if defects.is_on("D22"):
-        st["monthly_remaining_eur"] = st["daily_remaining_eur"]
     return st
 
 
