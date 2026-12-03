@@ -33,7 +33,7 @@ jobs:
       CASE: ""
       REPEAT: ""
       PROFILE: clean
-      DEFECTS: ""
+      DEFECTS: "D19"
       EVAL_STAND_URL: http://stand:8000
       CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
       LLM_TEMPERATURE: ""
