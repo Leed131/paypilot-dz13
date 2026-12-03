@@ -1,0 +1,16 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "isolated test stand: API key / environment configuration for POST /chat",
+    "change": "Restore the missing API key in the isolated stand's environment so the /chat endpoint can initialise its agent client instead of returning 500.",
+    "diff_preview": "--- a/stand/env.isolated\n+++ b/stand/env.isolated\n@@\n-# API key not injected into isolated stand\n+LLM_API_KEY=${STAND_LLM_API_KEY}",
+    "needs_human": false,
+    "risk": "Injecting a real key into the isolated stand could leak credentials or incur cost if the stand is not properly sandboxed; verify the secret is scoped to CI only.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

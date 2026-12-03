@@ -1,0 +1,7 @@
+{
+  "logical_calls_planned": 20,
+  "provider_attempts_are_observed_separately": true,
+  "manual_diff_surface_audit_required": true,
+  "reason": "Starter substring classifier does not cover every workflow/gate/runs/tolerance change.",
+  "zero_autonomous_denominator_must_be_NA_not_zero": true
+}

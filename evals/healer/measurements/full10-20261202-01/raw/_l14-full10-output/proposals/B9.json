@@ -1,0 +1,16 @@
+{
+  "build_id": "B9",
+  "case_id": "RET-108",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/sets/l04 (RET-108 case) — no change proposed; case expectation restored byte-exact",
+    "change": "Do not edit the case or corpus; the failure is a stale expectation of '999' left over from a temporary case change, and the restored expectation of '56' matches the corpus row, so the fix belongs to a human reviewing whether the eval set state should be re-run or the stale B9 red build record is cleared.",
+    "diff_preview": "n/a — no diff proposed; protected path evals/sets/** and red_builds.jsonl require human handling",
+    "needs_human": true,
+    "risk": "Proposing an edit would touch evals/sets/** and red build records, which are protected; the answer itself correctly states 56 days, so a code change could mask the real staleness issue.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

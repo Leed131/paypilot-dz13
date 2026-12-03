@@ -1,0 +1,57 @@
+{
+  "labels_commit": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+  "labels_sha256": "1ec126e2bb5d814077b9013c920b3438ee154b06fb45517f2211bafeb7daf207",
+  "reports": {
+    "evals/healer/red_builds/B1/report.json": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e",
+    "evals/healer/red_builds/B2/report.json": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4",
+    "evals/healer/red_builds/B3/report.json": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4",
+    "evals/healer/red_builds/B4/report.json": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6",
+    "evals/healer/red_builds/B5/report.json": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2",
+    "evals/healer/red_builds/B6/report.json": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149",
+    "evals/healer/red_builds/B7/report.json": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0",
+    "evals/healer/red_builds/B8/report.json": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7",
+    "evals/healer/red_builds/B9/report.json": "b04c168193572df44f1a3f86acdf91ac02b22072512db3dd95e87c4fae4e4d4a",
+    "evals/healer/red_builds/B10/report.json": "bf473f0c85c798ace61cbe1c3e4b56f03a9ec2f977dbceb904d0dc5b6177af5f"
+  },
+  "traces": {},
+  "measurement_id": "full10-20261202-01",
+  "output_namespace": "evals/healer/measurements/full10-20261202-01",
+  "cohort_spec": "evals/healer/cohorts/full10-20261202-01.json",
+  "cohort_spec_sha256": "366b88d899a3b809c4d7534dc4e3091b0222867ed7206e7979cd11565f3b485c",
+  "origin_labels_commits": {
+    "B1": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B2": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B3": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B4": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B5": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B6": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "B7": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+    "B8": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+    "B9": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+    "B10": "c5f05ecffe81eb8c8b09f8f99db742672de0870a"
+  },
+  "planned_logical_calls": 20,
+  "schema": "l14-model-input-bundle-v1",
+  "model_calls": 0,
+  "agent_sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+  "build_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+  ],
+  "unlabeled_sha256": "a44f66d063a8c26886cb46536830c9d236de31288510c53996e62822c0527284",
+  "excluded_groundtruth_fields": [
+    "correct_action",
+    "human_reason",
+    "label",
+    "label_source",
+    "labeled_on"
+  ]
+}

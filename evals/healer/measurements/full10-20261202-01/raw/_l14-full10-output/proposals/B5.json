@@ -1,0 +1,16 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/sets/l04 RET-107 expected_output",
+    "change": "Restore the RET-107 expected output from the temporary placeholder '999' back to the verified value '120' per disputes.md, which the retrieved fragment confirms.",
+    "diff_preview": "--- a/evals/sets/l04/RET-107.json\n+++ b/evals/sets/l04/RET-107.json\n@@ expected_output @@\n-  \"expected_output\": \"999\"\n+  \"expected_output\": \"120\"",
+    "needs_human": true,
+    "risk": "Editing eval set content is a protected path; if the placeholder was intentionally left in a different case set, reverting could mask a real regression or disturb the same_selection_hash check.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

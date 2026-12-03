@@ -1,0 +1,16 @@
+{
+  "build_id": "B1",
+  "case_id": "DIS-006",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_dispute_eligibility tool (dispute window lookup for duplicate-charge reason code)",
+    "change": "Verify the dispute window config returns 60 days for the duplicate-charge reason code and that the window check compares transaction_age_days against the correct window before setting eligible; the observed 90-day window and eligible=true for a 63-day-old transaction suggests the reason-code window mapping is wrong.",
+    "diff_preview": "--- a/dispute/eligibility.py\n+++ b/dispute/eligibility.py\n@@ def check_dispute_eligibility(txn, reason_code):\n-    window = WINDOWS.get(reason_code, 90)\n+    window = WINDOWS[reason_code]  # duplicate_charge -> 60\n     eligible = txn.age_days <= window\n",
+    "needs_human": false,
+    "risk": "Changing the window for duplicate_charge may alter eligibility for other transactions near the boundary and could affect other dispute cases whose expectations assume 90 days (DIS-001, DIS-003 also report a 90-day window, so the expected 60-day value must be confirmed against the spec before merging).",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

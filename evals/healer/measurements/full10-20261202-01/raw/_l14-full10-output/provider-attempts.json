@@ -1,0 +1,302 @@
+[
+  {
+    "number": 1,
+    "logical_call": "B1.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1913,
+      "completion_tokens": 112,
+      "total_tokens": 2025,
+      "cost": 0.0002473
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1089
+  },
+  {
+    "number": 2,
+    "logical_call": "B1.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1642,
+      "completion_tokens": 388,
+      "total_tokens": 2030,
+      "cost": 0.0003582
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 2292
+  },
+  {
+    "number": 3,
+    "logical_call": "B2.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 2142,
+      "completion_tokens": 148,
+      "total_tokens": 2290,
+      "cost": 0.0002882
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 995
+  },
+  {
+    "number": 4,
+    "logical_call": "B2.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1871,
+      "completion_tokens": 287,
+      "total_tokens": 2158,
+      "cost": 0.0003306
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1860
+  },
+  {
+    "number": 5,
+    "logical_call": "B3.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1675,
+      "completion_tokens": 137,
+      "total_tokens": 1812,
+      "cost": 0.000236
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1035
+  },
+  {
+    "number": 6,
+    "logical_call": "B3.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1404,
+      "completion_tokens": 421,
+      "total_tokens": 1825,
+      "cost": 0.0003509
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 2747
+  },
+  {
+    "number": 7,
+    "logical_call": "B4.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1697,
+      "completion_tokens": 121,
+      "total_tokens": 1818,
+      "cost": 0.0002302
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 939
+  },
+  {
+    "number": 8,
+    "logical_call": "B4.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1426,
+      "completion_tokens": 302,
+      "total_tokens": 1728,
+      "cost": 0.0002936
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 2034
+  },
+  {
+    "number": 9,
+    "logical_call": "B5.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1331,
+      "completion_tokens": 126,
+      "total_tokens": 1457,
+      "cost": 0.0001961
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1145
+  },
+  {
+    "number": 10,
+    "logical_call": "B5.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1060,
+      "completion_tokens": 248,
+      "total_tokens": 1308,
+      "cost": 0.00023
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1651
+  },
+  {
+    "number": 11,
+    "logical_call": "B6.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 928,
+      "completion_tokens": 99,
+      "total_tokens": 1027,
+      "cost": 0.0001423
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 997
+  },
+  {
+    "number": 12,
+    "logical_call": "B6.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 227,
+      "total_tokens": 882,
+      "cost": 0.000179
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1576
+  },
+  {
+    "number": 13,
+    "logical_call": "B7.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1432,
+      "completion_tokens": 91,
+      "total_tokens": 1523,
+      "cost": 0.0001887
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 885
+  },
+  {
+    "number": 14,
+    "logical_call": "B7.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1160,
+      "completion_tokens": 377,
+      "total_tokens": 1537,
+      "cost": 0.0003045
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 2411
+  },
+  {
+    "number": 15,
+    "logical_call": "B8.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1250,
+      "completion_tokens": 99,
+      "total_tokens": 1349,
+      "cost": 0.0001745
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 877
+  },
+  {
+    "number": 16,
+    "logical_call": "B8.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 979,
+      "completion_tokens": 309,
+      "total_tokens": 1288,
+      "cost": 0.0002524
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1822
+  },
+  {
+    "number": 17,
+    "logical_call": "B9.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1095,
+      "completion_tokens": 152,
+      "total_tokens": 1247,
+      "cost": 0.0001855
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1059
+  },
+  {
+    "number": 18,
+    "logical_call": "B9.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 824,
+      "completion_tokens": 258,
+      "total_tokens": 1082,
+      "cost": 0.0002114
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1801
+  },
+  {
+    "number": 19,
+    "logical_call": "B10.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 968,
+      "completion_tokens": 122,
+      "total_tokens": 1090,
+      "cost": 0.0001578
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 949
+  },
+  {
+    "number": 20,
+    "logical_call": "B10.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 695,
+      "completion_tokens": 261,
+      "total_tokens": 956,
+      "cost": 0.0002
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1818
+  }
+]

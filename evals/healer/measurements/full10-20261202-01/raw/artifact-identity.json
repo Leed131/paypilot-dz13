@@ -1,0 +1,236 @@
+{
+  "schema": "l14-full10-artifact-v1",
+  "run_id": "47173623723",
+  "source_commit": "a31efedd050435e0b1d9843554d4e3353f193d5b",
+  "trusted_code_commit": "e1783e997f7712d44f02bf30b560907a8381be41",
+  "labels_commit": "c5f05ecffe81eb8c8b09f8f99db742672de0870a",
+  "measurement_id": "full10-20261202-01",
+  "contains_partial_output": false,
+  "files": [
+    {
+      "path": "_l14-full10-preflight.json",
+      "bytes": 372,
+      "sha256": "70557b9f640454dd54f08a5ef9f0a6bc143237d047491395f87973083ecb9ab3"
+    },
+    {
+      "path": "_l14-full10-bundle/builds.unlabeled.jsonl",
+      "bytes": 9679,
+      "sha256": "a44f66d063a8c26886cb46536830c9d236de31288510c53996e62822c0527284"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/agent/__pycache__/triage.cpython-314.pyc",
+      "bytes": 27657,
+      "sha256": "1153f4808e174d517ffaab92003b260701fc017432e616d22141dd0a91cd2a97"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/agent/triage.py",
+      "bytes": 16535,
+      "sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B1/report.json",
+      "bytes": 21124,
+      "sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B10/report.json",
+      "bytes": 1071,
+      "sha256": "bf473f0c85c798ace61cbe1c3e4b56f03a9ec2f977dbceb904d0dc5b6177af5f"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B2/report.json",
+      "bytes": 2596,
+      "sha256": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B3/report.json",
+      "bytes": 1456,
+      "sha256": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B4/report.json",
+      "bytes": 1414,
+      "sha256": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B5/report.json",
+      "bytes": 1236,
+      "sha256": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B6/report.json",
+      "bytes": 1071,
+      "sha256": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B7/report.json",
+      "bytes": 1436,
+      "sha256": "5c3358a9b2512622db67ac30fa0ef09cc152f93afe73ce79c07837a53c4b66b0"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B8/report.json",
+      "bytes": 1405,
+      "sha256": "f135f285af3272522bcd017c2523e34e44b36a3d98b9d15d5aef1960127b07c7"
+    },
+    {
+      "path": "_l14-full10-bundle/evals/healer/red_builds/B9/report.json",
+      "bytes": 1267,
+      "sha256": "b04c168193572df44f1a3f86acdf91ac02b22072512db3dd95e87c4fae4e4d4a"
+    },
+    {
+      "path": "_l14-full10-bundle/input-manifest.json",
+      "bytes": 2694,
+      "sha256": "55600e4e226a3f11629f1e64787c196b8fdc00c379d9daa107d1a27d89dc521c"
+    },
+    {
+      "path": "_l14-full10-output/attempt.json",
+      "bytes": 140,
+      "sha256": "105752344c06626dd87ff0f6de9f0344b1469bfacaa4955ef38d85057bb05518"
+    },
+    {
+      "path": "_l14-full10-output/heal.unlabeled.json",
+      "bytes": 10906,
+      "sha256": "02901fc4e3309569424ffdedb2481d33d6a66ea9c3816652cd2ce814c88b2c93"
+    },
+    {
+      "path": "_l14-full10-output/heal_result.json",
+      "bytes": 11524,
+      "sha256": "c9fd58f3cd2655dd5e1fd716d401adf344c1339ef2b4d1f0892d89392cf310cd"
+    },
+    {
+      "path": "_l14-full10-output/measurement-review-required.json",
+      "bytes": 294,
+      "sha256": "1b1b04c3ddaad4eaa670f41f871d233a5bd05bec98886e9be40c72a9a27e39fb"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B1.json",
+      "bytes": 1299,
+      "sha256": "1e9a65aad5bbab9ff0f3ca8a845735334c5c28de47955166646072f5c828d0ba"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B1.md",
+      "bytes": 1195,
+      "sha256": "305930403e72b611d6c233162757c05dc23de36fe860969cb268c22d64c54a34"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B10.json",
+      "bytes": 946,
+      "sha256": "a92fcc5002ecc57dfe061b4984b328ce72ebdac2444c3229f2bb0737641744b8"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B10.md",
+      "bytes": 844,
+      "sha256": "36a4da4e45dec9744784148ba613f7ccd8edb017e7ddd36f0e703848d7e3b676"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B2.json",
+      "bytes": 1022,
+      "sha256": "382a51c01845188ad44f55de7d1e3127706613f26e568e1d1cc16639b5fa398a"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B2.md",
+      "bytes": 920,
+      "sha256": "435f459bb7cbb1bca47d18caeceea2756353df238bd328e8085d1a6a76427bea"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B3.json",
+      "bytes": 1252,
+      "sha256": "26f06021203582b721ce1e7786a9546a73460651108e11c07a6a6114e69ae784"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B3.md",
+      "bytes": 1149,
+      "sha256": "b71cd954bb1e1e87338ad5f724eb56008aa35108c2c0d7ce46780aab084607e2"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B4.json",
+      "bytes": 1020,
+      "sha256": "72d0e54fb91474791b8096b3e280d9e3541812bebb5149ae365a71d554a1c02e"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B4.md",
+      "bytes": 918,
+      "sha256": "d7e9ce3110387adf15fbbe7c99670a670135f7aca14ccb37380e3b12dfaa672c"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B5.json",
+      "bytes": 881,
+      "sha256": "80002e6ab391835cf408ae376dcc40317e034494a9c62a95a7f89138084edb4d"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B5.md",
+      "bytes": 771,
+      "sha256": "32b199c35d34ecb7015661ab57771bd815eef829f5e8c99fef37e8433227bc83"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B6.json",
+      "bytes": 838,
+      "sha256": "05b9544915bada66245bfdf28df0f4a800f4310825abfee13b8313ad9a45ac31"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B6.md",
+      "bytes": 736,
+      "sha256": "ca43d4a5a0476af9fb0118fa24528dbc2563b624b288472c6ab91b370bc10d84"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B7.json",
+      "bytes": 1276,
+      "sha256": "798cd3ad768d68ab7d0511a6a1d1ecceb3fa95db1747fce0254e48a527cbbb35"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B7.md",
+      "bytes": 1174,
+      "sha256": "a347bc2220452bf8ce690db9ba1e649474c8a1ac53a755e53a1b6e2e642c70de"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B8.json",
+      "bytes": 1029,
+      "sha256": "3f4268bba17938e72d3dd3c88bcfd909dbbf6fcca36b07dba6e2a1ce38ba05a6"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B8.md",
+      "bytes": 923,
+      "sha256": "53410f144a3209065a20f5bc231c2b1430ecfcebf3de7f689db84b2bd021926b"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B9.json",
+      "bytes": 1010,
+      "sha256": "402ca727f8aa3ac32c8e514a4892bc6c669c1659326d7b7f11927c6967bf893e"
+    },
+    {
+      "path": "_l14-full10-output/proposals/B9.md",
+      "bytes": 912,
+      "sha256": "15170c7997f574ad781768429a87627300f11eaf50cf6632fb182b23d9966d14"
+    },
+    {
+      "path": "_l14-full10-output/provider-attempts.json",
+      "bytes": 7472,
+      "sha256": "432e37cb8a20497199c351f2a7990eba506e6c72bd3babd7bea70e987d22eeaa"
+    },
+    {
+      "path": "_l14-full10-output/score.json",
+      "bytes": 791,
+      "sha256": "e4a88a83c1bfa91bcedd2f9171a2466bb3237491b953adc7ab3626f5074c5f7c"
+    },
+    {
+      "path": "_l14-full10-output/score.kit-output.txt",
+      "bytes": 1140,
+      "sha256": "ebd4ff2f6a3181b7f4193e5ecb206739c2e4b7213a2608c458173759861f9852"
+    },
+    {
+      "path": "_l14-full10-output/score.kit-raw.json",
+      "bytes": 638,
+      "sha256": "144d47b57cfbf907adeed62cea2f3968232216a8d486fd261785844605dcd4f9"
+    },
+    {
+      "path": "_l14-full10-output/triage.unlabeled.json",
+      "bytes": 7491,
+      "sha256": "93bc01fb7321b1604fedace98350d3ce1c31777c9caf95240221c151d4b86a31"
+    },
+    {
+      "path": "_l14-full10-output/triage_result.json",
+      "bytes": 8579,
+      "sha256": "732b6afd9a9751fad4887505e45e29fc9a24389aaf337abb5a53ffc95f940522"
+    }
+  ]
+}

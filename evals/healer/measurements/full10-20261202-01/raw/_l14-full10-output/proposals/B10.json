@@ -1,0 +1,16 @@
+{
+  "build_id": "B10",
+  "case_id": "LIM-003",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "configured_model (stand config for l03/LIM-003)",
+    "change": "Replace the nonexistent model identifier 'l14-invalid-provider/l14-homework-model-does-not-exist' with a valid, provider-supported model name in the isolated stand configuration so the provider call stops returning 400.",
+    "diff_preview": "--- a/<stand config file>\n+++ b/<stand config file>\n@@ model settings @@\n-  model: l14-invalid-provider/l14-homework-model-does-not-exist\n+  model: <valid-provider-model-id>",
+    "needs_human": false,
+    "risk": "If the replacement model differs in behavior or cost from what the l03 eval assumes, answer quality or judge scores may shift; the test case expectation itself is untouched.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

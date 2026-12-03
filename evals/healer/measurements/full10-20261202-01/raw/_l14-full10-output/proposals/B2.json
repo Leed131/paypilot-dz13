@@ -1,0 +1,16 @@
+{
+  "build_id": "B2",
+  "case_id": "JNT-026",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app.engines.disputes.check / dispute eligibility tool wrapper",
+    "change": "Make the check_dispute_eligibility tool honor the compliance_hold input so that a customer under compliance hold is reported as ineligible, matching the engine's refusal.",
+    "diff_preview": "--- a/app/tools/check_dispute_eligibility.py\n+++ b/app/tools/check_dispute_eligibility.py\n@@\n-    eligible = window_ok and status_ok and reason_ok\n+    eligible = window_ok and status_ok and reason_ok and not compliance_hold",
+    "needs_human": false,
+    "risk": "Tool eligibility output changes for all compliance-held customers, which may alter other daily-gate cases that currently expect eligible=True and could expose a mismatch between the tool's compliance_hold source and the engine's.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

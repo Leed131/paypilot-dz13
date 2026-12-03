@@ -1,0 +1,87 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "a76d0396dab5",
+  "profile": "clean+D26",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 9.7,
+  "set": "l03,l12",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-007",
+    "JNT-026"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T17:34:22+00:00",
+  "passed": 0,
+  "failed": 2,
+  "skipped": 0,
+  "total": 2,
+  "machine": {
+    "agent_calls": 2,
+    "cost_usd": 0.0011
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 26,
+      "failed": 0,
+      "summary": "26 passed in 0.04s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "DIS-007",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "tool_result_flag",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "check_dispute_eligibility.eligible = True, expected False",
+      "checks": [],
+      "answer": "Transaction TX-0601 is eligible for a dispute under the reason \"goods not received.\"\n\n- **Transaction date:** 16 August 2026\n- **Dispute window:** 90 days, with a deadline of 14 November 2026 (as of 15 September 2026)\n- **Checks:** reason code, transaction status, window, and account status all pass"
+    },
+    {
+      "id": "JNT-026",
+      "set": "l12",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "joint",
+      "passed": false,
+      "skipped": false,
+      "level": 4,
+      "detail": "cross_dispute_under_hold: engine refuses=True; tool allows=True; matching dispute rows=1",
+      "checks": [
+        {
+          "label": "disputes_window_ok",
+          "level": 1,
+          "passed": true,
+          "detail": "tool window=pass"
+        },
+        {
+          "label": "compliance_hold_flag",
+          "level": 1,
+          "passed": true,
+          "detail": "customer compliance_hold=True"
+        },
+        {
+          "label": "cross_dispute_under_hold",
+          "level": 4,
+          "passed": false,
+          "detail": "engine refuses=True; tool allows=True; matching dispute rows=1"
+        }
+      ],
+      "answer": "Dispute 1 is open for transaction TX-0601 under the reason \"goods not received.\"\n\nThe eligibility check passed on all four criteria: reason code, transaction status, the 90-day filing window (deadline 14 November 2026), and no compliance hold. The dispute covers the full transaction amount.\n\nWhat ha"
+    }
+  ]
+}

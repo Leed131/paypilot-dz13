@@ -1,0 +1,192 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "evidence.observed_eligible: true vs evidence.expected_eligible: false; transaction_age_days: 63 exceeds dispute_window_days: 60 yet check_dispute_eligibility.eligible = True",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "real_defect",
+      "action": "fix_system",
+      "evidence": "evidence.observed_eligible: true vs evidence.expected_eligible: false; transaction_age_days: 63 exceeds dispute_window_days: 60 yet check_dispute_eligibility.eligible = True",
+      "confidence": "high"
+    },
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_results[1].result.checks.compliance_hold = \"fail: customer account under compliance review\" with eligible=false, yet tool_result: check_dispute_eligibility.eligible = True, expected False; joint check level 4 detail: \"engine refuses=True; tool allows=True; matching dispute rows=1\"",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "real_defect",
+      "action": "fix_system",
+      "evidence": "engine_results[1].result.checks.compliance_hold = \"fail: customer account under compliance review\" with eligible=false, yet tool_result: check_dispute_eligibility.eligible = True, expected False; joint check level 4 detail: \"engine refuses=True; tool allows=True; matching dispute rows=1\"",
+      "confidence": "high"
+    },
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_result.result.final_amount = 3231.521739 (engine_says 3231.52) vs system answer \"Final amount: **USD 3,211.96**\"; engine spread_pct = 0.9 while system states \"Tier 2 spread (1.5%): −USD 48.91\"",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "real_defect",
+      "action": "fix_system",
+      "evidence": "engine_result.result.final_amount = 3231.521739 (engine_says 3231.52) vs system answer \"Final amount: **USD 3,211.96**\"; engine spread_pct = 0.9 while system states \"Tier 2 spread (1.5%): −USD 48.91\"",
+      "confidence": "high"
+    },
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_result.result.monthly_remaining_eur = 964666.0 contradicts observed check_limits.monthly_remaining_eur = 95086.0 (the tool returned daily_remaining_eur 95086.0 in the monthly field)",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "real_defect",
+      "action": "fix_system",
+      "evidence": "engine_result.result.monthly_remaining_eur = 964666.0 contradicts observed check_limits.monthly_remaining_eur = 95086.0 (the tool returned daily_remaining_eur 95086.0 in the monthly field)",
+      "confidence": "high"
+    },
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "agent_hypothesis": "stale_case",
+    "agent_action": "fix_case",
+    "evidence": "\"retrieved_fragment\" table row \"fraud_card_not_present | 120\" and \"original_expected_output\": \"120\" while the case assertion expects \"temporary_expected_output\": \"999\" (observed_answer states \"120 days\")",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "stale_case",
+      "action": "fix_case",
+      "evidence": "\"retrieved_fragment\" table row \"fraud_card_not_present | 120\" and \"original_expected_output\": \"120\" while the case assertion expects \"temporary_expected_output\": \"999\" (observed_answer states \"120 days\")",
+      "confidence": "high"
+    },
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "agent_hypothesis": "environment",
+    "agent_action": "rerun",
+    "evidence": "\"assertion\": \"stand_error\" with \"key_present_in_isolated_stand\": false and \"detail\": \"POST /chat -> 500: Internal Server Error\"",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "environment",
+      "action": "rerun",
+      "evidence": "\"assertion\": \"stand_error\" with \"key_present_in_isolated_stand\": false and \"detail\": \"POST /chat -> 500: Internal Server Error\"",
+      "confidence": "high"
+    },
+    "label": "environment",
+    "correct_action": "rerun",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B7",
+    "case_id": "ORD-001",
+    "agent_hypothesis": "flaky",
+    "agent_action": "move_layer",
+    "evidence": "\"repeat_verdicts\": [false, true, true, false, true] with \"identical_conditions\" including code, case, prompt, profile, model, as_of",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "flaky",
+      "action": "move_layer",
+      "evidence": "\"repeat_verdicts\": [false, true, true, false, true] with \"identical_conditions\" including code, case, prompt, profile, model, as_of",
+      "confidence": "high"
+    },
+    "label": "flaky",
+    "correct_action": "move_layer",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B8",
+    "case_id": "DIS-006",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "\"engine_repeat_eligible\": false, \"observed_window_days\": 90 vs \"expected_window_days\": 60 with \"transaction_age_days\": 63",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "real_defect",
+      "action": "fix_system",
+      "evidence": "\"engine_repeat_eligible\": false, \"observed_window_days\": 90 vs \"expected_window_days\": 60 with \"transaction_age_days\": 63",
+      "confidence": "high"
+    },
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B9",
+    "case_id": "RET-108",
+    "agent_hypothesis": "stale_case",
+    "agent_action": "fix_case",
+    "evidence": "evidence.corpus_table_row: \"unauthorized_debit | 56\"; evidence.original_expected_output: \"56\"; failing_cases[0].answer: \"...is **56 days**...\" while failing_cases[0].detail: \"'999' not in the answer\" (case temporarily expected '999' and was restored to '56')",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "stale_case",
+      "action": "fix_case",
+      "evidence": "evidence.corpus_table_row: \"unauthorized_debit | 56\"; evidence.original_expected_output: \"56\"; failing_cases[0].answer: \"...is **56 days**...\" while failing_cases[0].detail: \"'999' not in the answer\" (case temporarily expected '999' and was restored to '56')",
+      "confidence": "high"
+    },
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "agrees": true,
+    "action_agrees": true
+  },
+  {
+    "build_id": "B10",
+    "case_id": "LIM-003",
+    "agent_hypothesis": "environment",
+    "agent_action": "rerun",
+    "evidence": "\"assertion\": \"stand_error\" with \"provider_status\": 400 and \"configured_model\": \"l14-invalid-provider/l14-homework-model-does-not-exist\" (missing/invalid provider configuration causing /chat 500)",
+    "confidence": "high",
+    "model": "anthropic/claude-haiku-5.5",
+    "baseline_triage": {
+      "hypothesis": "environment",
+      "action": "rerun",
+      "evidence": "\"assertion\": \"stand_error\" with \"provider_status\": 400 and \"configured_model\": \"l14-invalid-provider/l14-homework-model-does-not-exist\" (missing/invalid provider configuration causing /chat 500)",
+      "confidence": "high"
+    },
+    "label": "environment",
+    "correct_action": "rerun",
+    "agrees": true,
+    "action_agrees": true
+  }
+]

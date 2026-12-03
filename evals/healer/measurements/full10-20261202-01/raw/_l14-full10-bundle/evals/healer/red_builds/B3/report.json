@@ -1,0 +1,54 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "edd63a445285",
+  "profile": "clean+D20",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 6.8,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T17:34:31+00:00",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0006
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 26,
+      "failed": 0,
+      "summary": "26 passed in 0.03s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 3231.52 +/-0.02; numbers in answer: [3211.96, 3000.0, 1.0, 1.086957, 3000.0, 1.086957, 3260.87, 2.0]",
+      "checks": [],
+      "answer": "You would receive **USD 3,211.96** for EUR 3,000.\n\nHow the quote is built:\n- Mid rate: 1 EUR = 1.086957 USD\n- Gross converted amount: 3,000 × 1.086957 = USD 3,260.87\n- Tier 2 spread (1.5%): −USD 48.91\n- Final amount: **USD 3,211.96**\n\nYour free-conversion allowance is EUR 1,000 in total, and EUR 800"
+    }
+  ]
+}

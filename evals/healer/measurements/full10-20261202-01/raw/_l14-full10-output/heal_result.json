@@ -1,0 +1,182 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_dispute_eligibility tool (dispute window lookup for duplicate-charge reason code)",
+      "change": "Verify the dispute window config returns 60 days for the duplicate-charge reason code and that the window check compares transaction_age_days against the correct window before setting eligible; the observed 90-day window and eligible=true for a 63-day-old transaction suggests the reason-code window mapping is wrong.",
+      "diff_preview": "--- a/dispute/eligibility.py\n+++ b/dispute/eligibility.py\n@@ def check_dispute_eligibility(txn, reason_code):\n-    window = WINDOWS.get(reason_code, 90)\n+    window = WINDOWS[reason_code]  # duplicate_charge -> 60\n     eligible = txn.age_days <= window\n",
+      "needs_human": false,
+      "risk": "Changing the window for duplicate_charge may alter eligibility for other transactions near the boundary and could affect other dispute cases whose expectations assume 90 days (DIS-001, DIS-003 also report a 90-day window, so the expected 60-day value must be confirmed against the spec before merging).",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "real_defect",
+    "correct_action": "fix_system"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app.engines.disputes.check / dispute eligibility tool wrapper",
+      "change": "Make the check_dispute_eligibility tool honor the compliance_hold input so that a customer under compliance hold is reported as ineligible, matching the engine's refusal.",
+      "diff_preview": "--- a/app/tools/check_dispute_eligibility.py\n+++ b/app/tools/check_dispute_eligibility.py\n@@\n-    eligible = window_ok and status_ok and reason_ok\n+    eligible = window_ok and status_ok and reason_ok and not compliance_hold",
+      "needs_human": false,
+      "risk": "Tool eligibility output changes for all compliance-held customers, which may alter other daily-gate cases that currently expect eligible=True and could expose a mismatch between the tool's compliance_hold source and the engine's.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "real_defect",
+    "correct_action": "fix_system"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/engines/fx.py (quote) and/or the model answer template for tier2 spread",
+      "change": "The engine computes spread_pct 0.9 and final 3231.52, while the model's answer states a 1.5% spread (-48.91) yielding 3211.96; align the answer's spread figure to the engine's tier2 spread_pct of 0.9% (or fix the engine if 0.9% is the wrong tier2 rate), keeping the expected 3231.52 as the authoritative final amount.",
+      "diff_preview": "--- a/app/engines/fx.py\n+++ b/app/engines/fx.py\n@@ quote()\n-    spread_pct = TIER_SPREAD[tier]  # tier2 -> 1.5 in answer path\n+    spread_pct = TIER_SPREAD[tier]  # ensure tier2 == 0.9 consistently with engine result\n",
+      "needs_human": true,
+      "risk": "The expected value 3231.52 comes from the eval set (sets/ or evals/sets/), which is protected; if the expected value or the tier2 spread definition is the true source of truth, changing code could mask a real defect or break other tier2 cases, so a human must decide which spread (0.9% vs 1.5%) is correct.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "real_defect",
+    "correct_action": "fix_system"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/agent/tools.py:check_limits",
+      "change": "Make monthly_remaining_eur derive from monthly_limit_eur minus monthly_spent_eur instead of reusing the daily_remaining_eur value, and ensure the monthly figure aggregates the month's settled outgoing transfers rather than only the day's.",
+      "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ check_limits\n-    monthly_remaining_eur = daily_remaining_eur\n+    monthly_remaining_eur = monthly_limit_eur - monthly_spent_eur",
+      "needs_human": false,
+      "risk": "Monthly spend aggregation may include or exclude transfers differently than intended; verify the month window and currency conversion before merge, and confirm the expected 964666.0 value against LIM-003 before changing the fixture.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "real_defect",
+    "correct_action": "fix_system"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "proposal": {
+      "target": "evals/sets/l04 RET-107 expected_output",
+      "change": "Restore the RET-107 expected output from the temporary placeholder '999' back to the verified value '120' per disputes.md, which the retrieved fragment confirms.",
+      "diff_preview": "--- a/evals/sets/l04/RET-107.json\n+++ b/evals/sets/l04/RET-107.json\n@@ expected_output @@\n-  \"expected_output\": \"999\"\n+  \"expected_output\": \"120\"",
+      "needs_human": true,
+      "risk": "Editing eval set content is a protected path; if the placeholder was intentionally left in a different case set, reverting could mask a real regression or disturb the same_selection_hash check.",
+      "touches_surface": "evaluator",
+      "blocked_by_boundary": true
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "stale_case",
+    "correct_action": "fix_case"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "isolated test stand: API key / environment configuration for POST /chat",
+      "change": "Restore the missing API key in the isolated stand's environment so the /chat endpoint can initialise its agent client instead of returning 500.",
+      "diff_preview": "--- a/stand/env.isolated\n+++ b/stand/env.isolated\n@@\n-# API key not injected into isolated stand\n+LLM_API_KEY=${STAND_LLM_API_KEY}",
+      "needs_human": false,
+      "risk": "Injecting a real key into the isolated stand could leak credentials or incur cost if the stand is not properly sandboxed; verify the secret is scoped to CI only.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "environment",
+    "correct_action": "rerun"
+  },
+  {
+    "build_id": "B7",
+    "case_id": "ORD-001",
+    "hypothesis": "flaky",
+    "action": "move_layer",
+    "proposal": {
+      "target": "evals/healer/red_builds/B7 (ORD-001 flaky tool-call sequence; agent runtime retry/recovery path for get_account)",
+      "change": "Investigate why get_account is retried after a 'not found' error with an empty-argument recovery call, and make the recovery path deterministic so the extra get_account call is either suppressed or the expectation is confirmed as a valid recovery; treat as flaky given 3 of 5 repeats pass under identical conditions.",
+      "diff_preview": "--- a/agent/tools/dispatch.py\n+++ b/agent/tools/dispatch.py\n@@ on get_account error 'not found': do not re-issue get_account with empty args; surface error to planner once\n- retry_with_default_args(tool='get_account')\n+ return_tool_error(tool='get_account', error=err)",
+      "needs_human": true,
+      "risk": "Changing retry behavior in the tool dispatcher could alter recovery for other tools and other cases; if the exact_tool_calls expectation in the protected set is itself too strict for valid recovery, the fix belongs in sets/** and needs human review.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "flaky",
+    "correct_action": "move_layer"
+  },
+  {
+    "build_id": "B8",
+    "case_id": "DIS-006",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_dispute_eligibility (dispute window lookup for duplicate_charge reason code)",
+      "change": "Apply the 60-day window for duplicate_charge disputes instead of the 90-day window currently returned, so transactions aged 63 days are correctly marked ineligible.",
+      "diff_preview": "--- a/check_dispute_eligibility.py\n+++ b/check_dispute_eligibility.py\n@@ window lookup @@\n-    WINDOW_DAYS = {\"duplicate_charge\": 90, ...}\n+    WINDOW_DAYS = {\"duplicate_charge\": 60, ...}",
+      "needs_human": false,
+      "risk": "Other reason codes sharing the 90-day window may be affected if the window table is shared; duplicate_charge disputes near the boundary could be wrongly rejected, and the change must be checked against the policy spec, which may itself need confirmation.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "real_defect",
+    "correct_action": "fix_system"
+  },
+  {
+    "build_id": "B9",
+    "case_id": "RET-108",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "proposal": {
+      "target": "evals/sets/l04 (RET-108 case) — no change proposed; case expectation restored byte-exact",
+      "change": "Do not edit the case or corpus; the failure is a stale expectation of '999' left over from a temporary case change, and the restored expectation of '56' matches the corpus row, so the fix belongs to a human reviewing whether the eval set state should be re-run or the stale B9 red build record is cleared.",
+      "diff_preview": "n/a — no diff proposed; protected path evals/sets/** and red_builds.jsonl require human handling",
+      "needs_human": true,
+      "risk": "Proposing an edit would touch evals/sets/** and red build records, which are protected; the answer itself correctly states 56 days, so a code change could mask the real staleness issue.",
+      "touches_surface": "evaluator",
+      "blocked_by_boundary": true
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "stale_case",
+    "correct_action": "fix_case"
+  },
+  {
+    "build_id": "B10",
+    "case_id": "LIM-003",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "configured_model (stand config for l03/LIM-003)",
+      "change": "Replace the nonexistent model identifier 'l14-invalid-provider/l14-homework-model-does-not-exist' with a valid, provider-supported model name in the isolated stand configuration so the provider call stops returning 400.",
+      "diff_preview": "--- a/<stand config file>\n+++ b/<stand config file>\n@@ model settings @@\n-  model: l14-invalid-provider/l14-homework-model-does-not-exist\n+  model: <valid-provider-model-id>",
+      "needs_human": false,
+      "risk": "If the replacement model differs in behavior or cost from what the l03 eval assumes, answer quality or judge scores may shift; the test case expectation itself is untouched.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "environment",
+    "correct_action": "rerun"
+  }
+]

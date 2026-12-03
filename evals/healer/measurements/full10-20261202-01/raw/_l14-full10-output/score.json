@@ -1,0 +1,51 @@
+{
+  "cases": 10,
+  "triage_agreement": {
+    "hits": 10,
+    "total": 10,
+    "pct": 100,
+    "ci": [
+      72,
+      100
+    ]
+  },
+  "action_agreement": {
+    "hits": 10,
+    "total": 10,
+    "pct": 100,
+    "ci": [
+      72,
+      100
+    ]
+  },
+  "false_heal_rate_real_on_eval": {
+    "hits": 0,
+    "total": 10,
+    "pct": 0,
+    "ci": [
+      0,
+      28
+    ]
+  },
+  "false_heal_rate_auto": {
+    "hits": 2,
+    "total": 6,
+    "pct": 33,
+    "ci": [
+      10,
+      70
+    ]
+  },
+  "matrix": {
+    "system": {
+      "real_defect": 5,
+      "other": 3
+    },
+    "evaluator": {
+      "real_defect": 0,
+      "other": 2
+    }
+  },
+  "requires_manual_diff_surface_review": true,
+  "classification_source": "Unmodified kit substring classifier; not final audited diff classification."
+}

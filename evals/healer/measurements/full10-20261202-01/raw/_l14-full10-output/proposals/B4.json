@@ -1,0 +1,16 @@
+{
+  "build_id": "B4",
+  "case_id": "LIM-003",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app/agent/tools.py:check_limits",
+    "change": "Make monthly_remaining_eur derive from monthly_limit_eur minus monthly_spent_eur instead of reusing the daily_remaining_eur value, and ensure the monthly figure aggregates the month's settled outgoing transfers rather than only the day's.",
+    "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ check_limits\n-    monthly_remaining_eur = daily_remaining_eur\n+    monthly_remaining_eur = monthly_limit_eur - monthly_spent_eur",
+    "needs_human": false,
+    "risk": "Monthly spend aggregation may include or exclude transfers differently than intended; verify the month window and currency conversion before merge, and confirm the expected 964666.0 value against LIM-003 before changing the fixture.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}
